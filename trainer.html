@@ -1,0 +1,4195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#1e293b">
+<title>C14 Ontario Auto — Exam Trainer</title>
+<style>
+  :root{
+    --bg:#f1f5f9; --card:#fff; --ink:#1e293b; --muted:#64748b; --faint:#94a3b8;
+    --line:#e2e8f0; --slate:#1e293b; --indigo:#4f46e5; --emerald:#059669;
+    --emerald-bg:#ecfdf5; --rose:#e11d48; --rose-bg:#fff1f2; --amber:#d97706;
+    --amber-bg:#fffbeb; --purple:#7c3aed;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased}
+  #app{max-width:640px;margin:0 auto;padding:18px 16px 60px}
+  h1{font-size:19px;margin:0;font-weight:800;letter-spacing:-.01em}
+  .sub{font-size:12px;color:var(--muted);margin-top:3px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px}
+  .row{display:flex;gap:8px;align-items:center}
+  .between{display:flex;justify-content:space-between;align-items:center}
+  .wrap{display:flex;flex-wrap:wrap;gap:8px}
+  .pill{font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px}
+  .pill.slate{background:#f1f5f9;color:#475569}
+  .pill.indigo{background:#eef2ff;color:#4338ca}
+  .pill.purple{background:#f3e8ff;color:#6b21a8}
+  .pill.amber{background:var(--amber-bg);color:var(--amber)}
+  button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;
+    font-size:14px;font-weight:600;border-radius:14px;padding:12px 18px;transition:.15s;border:1px solid transparent}
+  .btn:active{transform:scale(.98)}
+  .btn-dark{background:var(--slate);color:#fff}
+  .btn-dark:hover{background:#334155}
+  .btn-indigo{background:var(--indigo);color:#fff}
+  .btn-emerald{background:var(--emerald);color:#fff}
+  .btn-ghost{background:#fff;color:var(--muted);border-color:var(--line)}
+  .btn-ghost:hover{border-color:var(--faint)}
+  .btn.block{width:100%}
+  .seg{flex:1;text-align:center;font-size:13px;font-weight:600;border:1px solid var(--line);
+    background:#fff;color:var(--muted);border-radius:14px;padding:11px 8px;transition:.15s}
+  .seg.on-indigo{background:var(--indigo);color:#fff;border-color:var(--indigo)}
+  .seg.on-slate{background:var(--slate);color:#fff;border-color:var(--slate)}
+  .chip{font-size:12px;font-weight:600;border:1px solid var(--line);background:#fff;color:var(--muted);
+    border-radius:999px;padding:7px 13px;transition:.15s}
+  .chip.on{background:var(--slate);color:#fff;border-color:var(--slate)}
+  .opt{width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:14px;
+    padding:13px 15px;font-size:14px;display:flex;gap:11px;align-items:flex-start;transition:.12s;line-height:1.4}
+  .opt:hover{border-color:var(--faint)}
+  .opt .lab{font-weight:800;color:var(--faint);text-transform:uppercase}
+  .opt.sel{border-color:var(--slate);background:#f8fafc}
+  .opt.correct{border-color:#6ee7b7;background:var(--emerald-bg)}
+  .opt.wrong{border-color:#fda4af;background:var(--rose-bg)}
+  .opt.dim{opacity:.55}
+  .opt .mk{margin-left:auto;font-weight:800;font-size:15px}
+  .scn{font-size:13px;color:#475569;background:#f8fafc;border:1px solid var(--line);
+    border-radius:12px;padding:12px;margin-bottom:12px;line-height:1.5}
+  .qtext{font-size:16px;font-weight:700;margin:0 0 14px;line-height:1.35}
+  .why{margin-top:14px;background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:13px}
+  .why .h{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+  .why p{margin:0;font-size:13.5px;color:#334155;line-height:1.5}
+  .bar{height:6px;background:var(--line);border-radius:999px;overflow:hidden;margin:8px 0 18px}
+  .bar > i{display:block;height:100%;background:var(--slate);transition:.3s}
+  .grid{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+  .gq{width:30px;height:30px;border-radius:8px;font-size:12px;font-weight:700;border:1px solid var(--line);
+    background:#fff;color:var(--faint)}
+  .gq.ans{background:#475569;color:#fff;border-color:#475569}
+  .gq.cur{outline:2px solid var(--slate);outline-offset:1px}
+  .timer{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-variant-numeric:tabular-nums;
+    padding:8px 12px;border-radius:11px;background:var(--slate);color:#fff;font-size:15px}
+  .timer.low{background:var(--rose-bg);color:var(--rose);animation:pulse 1s infinite}
+  @keyframes pulse{50%{opacity:.55}}
+  .trap{margin-top:12px;border-top:1px dashed var(--line);padding-top:12px}
+  .trap .h{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;margin-bottom:7px}
+  .trapbtns{display:flex;gap:6px;flex-wrap:wrap}
+  .tb{flex:1;min-width:64px;font-size:11px;font-weight:700;border:1px solid var(--line);background:#fff;
+    color:var(--muted);border-radius:10px;padding:8px 6px;text-align:center;line-height:1.25;transition:.12s}
+  .tb.on{background:var(--amber);color:#fff;border-color:var(--amber)}
+  .hero{border-radius:18px;padding:22px;color:#fff;margin-bottom:16px}
+  .hero.pass{background:var(--emerald)} .hero.fail{background:var(--amber)}
+  .hero h2{margin:0;font-size:26px;font-weight:800}
+  .hero p{margin:6px 0 0;font-size:13px;opacity:.92;line-height:1.5}
+  .sgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px}
+  .scell{background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px;display:flex;justify-content:space-between;align-items:center}
+  .scell .n{font-size:11px;color:var(--faint)} .scell .t{font-size:13px;font-weight:600}
+  .scell .v{font-size:14px;font-weight:800}
+  .miss{background:#fff;border:1px solid #fde68a;border-radius:12px;padding:14px;margin-bottom:10px}
+  .label{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:0 0 8px}
+  .hint{font-size:12.5px;color:var(--muted);line-height:1.55}
+  .navrow{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:4px}
+  .plan{font-size:12.5px;color:#475569;line-height:1.6}
+  .plan b{color:var(--ink)}
+  .countbig{font-size:34px;font-weight:800;line-height:1}
+  a.silent{color:var(--indigo);text-decoration:none;font-weight:600}
+  .tiny{font-size:11px;color:var(--faint)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const STUDY = {
+  "1": {
+    "name": "Introduction",
+    "weight": 5,
+    "must": false
+  },
+  "2": {
+    "name": "TPL & DCPD",
+    "weight": 11,
+    "must": true
+  },
+  "3": {
+    "name": "Accident Benefits",
+    "weight": 11,
+    "must": true
+  },
+  "4": {
+    "name": "Uninsured Auto",
+    "weight": 7,
+    "must": false
+  },
+  "5": {
+    "name": "Loss or Damage",
+    "weight": 11,
+    "must": true
+  },
+  "6": {
+    "name": "Applications & Underwriting",
+    "weight": 8,
+    "must": false
+  },
+  "7": {
+    "name": "Ratemaking",
+    "weight": 6,
+    "must": false
+  },
+  "8": {
+    "name": "Statutory Conditions",
+    "weight": 9,
+    "must": false
+  },
+  "9": {
+    "name": "General Provisions",
+    "weight": 10,
+    "must": true
+  },
+  "10": {
+    "name": "Endorsements",
+    "weight": 9,
+    "must": false
+  },
+  "11": {
+    "name": "Consumer Protection",
+    "weight": 7,
+    "must": false
+  },
+  "12": {
+    "name": "Across Canada",
+    "weight": 6,
+    "must": false
+  }
+};
+
+const QUESTIONS = [
+ {
+  "id": 1,
+  "study": 1,
+  "type": "mcq",
+  "q": "When are motor vehicle liability cards required?",
+  "options": [
+   [
+    "a",
+    "Only when driving rental cars"
+   ],
+   [
+    "b",
+    "Only when driving commercial-use vehicles"
+   ],
+   [
+    "c",
+    "When driving all cars"
+   ],
+   [
+    "d",
+    "When driving all trucks, but not cars"
+   ]
+  ],
+  "answer": "c",
+  "why": "Liability cards are required when driving all cars."
+ },
+ {
+  "id": 2,
+  "study": 1,
+  "type": "mcq",
+  "q": "What statement best describes contingent insurance?",
+  "options": [
+   [
+    "a",
+    "Begins paying when all other similar insurance on the same subject is exhausted"
+   ],
+   [
+    "b",
+    "Applies if there is no other policy providing coverage"
+   ],
+   [
+    "c",
+    "Is the first policy to respond to the loss"
+   ],
+   [
+    "d",
+    "Drops down and covers when the total limit of the underlying policy has been used up paying claims"
+   ]
+  ],
+  "answer": "b",
+  "why": "Contingent insurance applies only when no other policy provides coverage — it is contingent on the absence of other insurance."
+ },
+ {
+  "id": 3,
+  "study": 1,
+  "type": "mcq",
+  "q": "What is the purpose of motor vehicle liability cards?",
+  "options": [
+   [
+    "a",
+    "Shows proof of insurance"
+   ],
+   [
+    "b",
+    "Proof of a valid driver's licence"
+   ],
+   [
+    "c",
+    "Proof of membership in an automobile club"
+   ],
+   [
+    "d",
+    "Provide a discount for gasoline purchases"
+   ]
+  ],
+  "answer": "a",
+  "why": "The card's purpose is to show proof that valid liability insurance is in force."
+ },
+ {
+  "id": 4,
+  "study": 1,
+  "type": "mcq",
+  "q": "Dangerous driving is an example of what type of offence?",
+  "options": [
+   [
+    "a",
+    "Federal"
+   ],
+   [
+    "b",
+    "Provincial"
+   ],
+   [
+    "c",
+    "Municipal"
+   ],
+   [
+    "d",
+    "Civil offence"
+   ]
+  ],
+  "answer": "a",
+  "why": "Dangerous driving is a Criminal Code (federal) offence."
+ },
+ {
+  "id": 5,
+  "study": 1,
+  "type": "mcq",
+  "q": "What is the purpose of the SPF 2 (standard driver's automobile policy)?",
+  "options": [
+   [
+    "a",
+    "Provides coverage for drivers who are driving vehicles they do not own"
+   ],
+   [
+    "b",
+    "Provides coverage for garages for customers' vehicles"
+   ],
+   [
+    "c",
+    "Provides coverage for businesses that could be held liable for damages caused by vehicles that they do not own"
+   ],
+   [
+    "d",
+    "Provides coverage for vehicle owners if their car is damaged"
+   ]
+  ],
+  "answer": "a",
+  "why": "The SPF 2 / driver's policy covers people who drive vehicles they do not own."
+ },
+ {
+  "id": 6,
+  "study": 1,
+  "type": "mcq",
+  "q": "Who is the plaintiff in a civil matter?",
+  "options": [
+   [
+    "a",
+    "Person or organization that is being sued"
+   ],
+   [
+    "b",
+    "Party who brings a legal action against another person or organization"
+   ],
+   [
+    "c",
+    "Lawyer defending a person being charged with a crime"
+   ],
+   [
+    "d",
+    "Lawyer prosecuting a person being charged with a crime"
+   ]
+  ],
+  "answer": "b",
+  "why": "The plaintiff is the party who brings the legal action."
+ },
+ {
+  "id": 7,
+  "study": 1,
+  "type": "mcq",
+  "q": "Who is the defendant in a civil matter?",
+  "options": [
+   [
+    "a",
+    "Person or organization that is being sued"
+   ],
+   [
+    "b",
+    "Lawyer defending a person being charged with a crime"
+   ],
+   [
+    "c",
+    "Lawyer prosecuting a person being charged with a crime"
+   ],
+   [
+    "d",
+    "Person or organization that brings a legal action against another"
+   ]
+  ],
+  "answer": "a",
+  "why": "The defendant is the person or organization being sued."
+ },
+ {
+  "id": 8,
+  "study": 1,
+  "type": "mcq",
+  "q": "Which type of information is included on a motor vehicle liability card?",
+  "options": [
+   [
+    "a",
+    "Name and address of insurer"
+   ],
+   [
+    "b",
+    "Age of principal driver"
+   ],
+   [
+    "c",
+    "Insurance premium charged for the policy"
+   ],
+   [
+    "d",
+    "Telephone number of the named insured"
+   ]
+  ],
+  "answer": "a",
+  "why": "The card shows the insurer's name and address — not premium, age, or phone."
+ },
+ {
+  "id": 9,
+  "study": 1,
+  "type": "mcq",
+  "q": "What is a municipal bylaw?",
+  "options": [
+   [
+    "a",
+    "Dangerous driving"
+   ],
+   [
+    "b",
+    "Zoning"
+   ],
+   [
+    "c",
+    "Rules of the road"
+   ],
+   [
+    "d",
+    "Trade between provinces"
+   ]
+  ],
+  "answer": "b",
+  "why": "Zoning is a municipal bylaw; rules of the road and dangerous driving are higher-level laws."
+ },
+ {
+  "id": 10,
+  "study": 1,
+  "type": "mcq",
+  "q": "Who stands to incur costs if a vehicle is damaged or destroyed in an accident?",
+  "options": [
+   [
+    "a",
+    "Owner of the vehicle"
+   ],
+   [
+    "b",
+    "Garage making repairs to the vehicle"
+   ],
+   [
+    "c",
+    "Tow truck driver who towed the vehicle to the garage"
+   ],
+   [
+    "d",
+    "Bystander who saw the accident that damaged the vehicle"
+   ]
+  ],
+  "answer": "a",
+  "why": "The vehicle's owner bears the cost when it is damaged or destroyed."
+ },
+ {
+  "id": 11,
+  "study": 2,
+  "type": "mcq",
+  "q": "What is the verbal threshold?",
+  "options": [
+   [
+    "a",
+    "Words or language describing the nature and type of injury that must be suffered in order to be able to commence a legal action against the responsible party"
+   ],
+   [
+    "b",
+    "Words or language describing the nature and type of injury that must be suffered in order to be able to claim under accident benefits coverage"
+   ],
+   [
+    "c",
+    "Words or language describing the nature and type of injury that must be suffered in order to be able to claim under direct compensation–property damage (DCPD) coverage"
+   ],
+   [
+    "d",
+    "Words or language describing the nature and type of injury that must be suffered in order to be able to commence an action under uninsured automobile coverage"
+   ]
+  ],
+  "answer": "a",
+  "why": "The verbal threshold defines the injury needed to commence a legal action against the responsible party."
+ },
+ {
+  "id": 12,
+  "study": 2,
+  "type": "mcq",
+  "q": "What is a tort?",
+  "options": [
+   [
+    "a",
+    "Criminal charge against a person"
+   ],
+   [
+    "b",
+    "Legal punishment for committing a civil wrong"
+   ],
+   [
+    "c",
+    "Civil wrong or harm committed against another person"
+   ],
+   [
+    "d",
+    "Fine a person must pay for committing crime"
+   ]
+  ],
+  "answer": "c",
+  "why": "A tort is a civil wrong or harm committed against another person."
+ },
+ {
+  "id": 13,
+  "study": 2,
+  "type": "mcq",
+  "q": "What is Ontario's mandated minimum limit of third-party liability coverage?",
+  "options": [
+   [
+    "a",
+    "$100,000"
+   ],
+   [
+    "b",
+    "$200,000"
+   ],
+   [
+    "c",
+    "$300,000"
+   ],
+   [
+    "d",
+    "$500,000"
+   ]
+  ],
+  "answer": "b",
+  "why": "Ontario's mandatory minimum third-party liability limit is $200,000."
+ },
+ {
+  "id": 14,
+  "study": 2,
+  "type": "mcq",
+  "q": "Lily has direct compensation–property damage (DCPD) coverage with a $500 deductible. What amount of the deductible will she pay if she is 50 percent not at fault for a collision?",
+  "options": [
+   [
+    "a",
+    "$0"
+   ],
+   [
+    "b",
+    "$100"
+   ],
+   [
+    "c",
+    "$250"
+   ],
+   [
+    "d",
+    "$500"
+   ]
+  ],
+  "answer": "c",
+  "why": "'50% not at fault' means 50% at fault; the deductible applies proportionally, so $500 x 50% = $250."
+ },
+ {
+  "id": 15,
+  "study": 2,
+  "type": "mcq",
+  "q": "Jian is involved in an incident for which he was held legally liable. He carries a liability limit on his motor vehicle policy of $1 million but he is sued for $2 million. Which statement is accurate according to the coverage provided under this section?",
+  "options": [
+   [
+    "a",
+    "Insurer will provide defence, negotiation, and settlement for $2 million."
+   ],
+   [
+    "b",
+    "Insurer will provide up to $2 million for the settlement, as well as defence and negotiation costs."
+   ],
+   [
+    "c",
+    "Insurer will not provide coverage because the lawsuit is more than the policy limit."
+   ],
+   [
+    "d",
+    "Insurer will only provide up to $1 million for the settlement, plus defence and negotiation costs for that amount."
+   ]
+  ],
+  "answer": "d",
+  "why": "The insurer indemnifies up to the $1M limit for settlement plus defence/negotiation costs; the insured is exposed above the limit."
+ },
+ {
+  "id": 16,
+  "study": 2,
+  "type": "mcq",
+  "q": "Which statement correctly describes direct compensation systems?",
+  "options": [
+   [
+    "a",
+    "Injured parties have access to the civil justice system to recover damages."
+   ],
+   [
+    "b",
+    "Injured parties' access to the civil justice system to recover damages is strictly limited or banned."
+   ],
+   [
+    "c",
+    "Insureds always claim against third parties or third parties' insurers to recover damages."
+   ],
+   [
+    "d",
+    "Insureds can choose whether to recover damages from their own insurers or from third parties' insurers."
+   ]
+  ],
+  "answer": "b",
+  "why": "Under direct compensation, access to the civil justice system to recover property damages is strictly limited or banned."
+ },
+ {
+  "id": 17,
+  "study": 2,
+  "type": "mcq",
+  "q": "Under what circumstance would the third-party liability section of the policy have to respond due to the absolute liability provision?",
+  "options": [
+   [
+    "a",
+    "The insured is legally liable for bodily injury to a third party when operating the insured's automobile in an illegal street race."
+   ],
+   [
+    "b",
+    "The insured is legally liable for bodily injury to a third party when operating the insured's automobile as authorized under law."
+   ],
+   [
+    "c",
+    "The insured is legally liable for property damage to municipal property."
+   ],
+   [
+    "d",
+    "The insured is legally liable for property damage to their own garage door."
+   ]
+  ],
+  "answer": "a",
+  "why": "Absolute liability forces the TPL section to pay an innocent third party even when the insured was doing something prohibited (illegal street race); the insurer then subrogates."
+ },
+ {
+  "id": 18,
+  "study": 2,
+  "type": "mcq",
+  "q": "Which statement correctly describes direct compensation–property damage (DCPD) coverage?",
+  "options": [
+   [
+    "a",
+    "Insureds deal with their own insurers for claims for damage to their own vehicles."
+   ],
+   [
+    "b",
+    "Insureds can claim against third parties or third parties' insurers for damages."
+   ],
+   [
+    "c",
+    "Insurers will indemnify their own insureds to the extent that they were at fault for the loss."
+   ],
+   [
+    "d",
+    "Insureds must obtain a court judgement to be paid by direct compensation–property damage coverage."
+   ]
+  ],
+  "answer": "a",
+  "why": "Under DCPD, insureds deal with their own insurer for damage to their own vehicle."
+ },
+ {
+  "id": 19,
+  "study": 2,
+  "type": "mcq",
+  "q": "Ming borrows her friend's bike to go mountain biking. She secures the bike to her car on a rooftop bike rack but does not lock it properly. As she is driving, the bike falls off the car and is damaged. Ming's friend wants Ming to pay for the loss under her automobile liability coverage. Which statement describes how the liability coverage will respond?",
+  "options": [
+   [
+    "a",
+    "Ming's liability coverage will pay for the damaged bike, but Ming will have to pay the standard $300 property damage deductible."
+   ],
+   [
+    "b",
+    "Ming's liability coverage will pay for the damaged bike and Ming will not have to pay a deductible."
+   ],
+   [
+    "c",
+    "Ming's liability coverage will not pay for the loss because it excludes damage to property in the care, custody, or control of the named insured."
+   ],
+   [
+    "d",
+    "Ming's liability coverage will not pay for the loss because it was Ming's fault the property is damaged because she did not lock it properly."
+   ]
+  ],
+  "answer": "c",
+  "why": "Liability excludes property in the named insured's care, custody, or control — so the borrowed bike is not covered."
+ },
+ {
+  "id": 20,
+  "study": 3,
+  "type": "mcq",
+  "q": "Who is considered the named insured under an automobile insurance policy?",
+  "options": [
+   [
+    "a",
+    "The person or party designated in the policy as the insured"
+   ],
+   [
+    "b",
+    "A pedestrian hit by the insured automobile"
+   ],
+   [
+    "c",
+    "The automobile insurance company"
+   ],
+   [
+    "d",
+    "Someone covered by the policy but is not specifically named"
+   ]
+  ],
+  "answer": "a",
+  "why": "The named insured is the party designated in the policy."
+ },
+ {
+  "id": 21,
+  "study": 3,
+  "type": "mcq",
+  "q": "What is an example of a service provider's billing practice that might indicate fraudulent activity?",
+  "options": [
+   [
+    "a",
+    "Services are billed only once."
+   ],
+   [
+    "b",
+    "The listed therapist is no longer employed by the firm."
+   ],
+   [
+    "c",
+    "Patterns for services are within accepted provincial standards."
+   ],
+   [
+    "d",
+    "Treatments are delivered by licensed therapists."
+   ]
+  ],
+  "answer": "b",
+  "why": "A therapist billing while no longer employed by the firm is a fraud indicator."
+ },
+ {
+  "id": 22,
+  "study": 3,
+  "type": "mcq",
+  "q": "In Ontario, where are accident benefits explained?",
+  "options": [
+   [
+    "a",
+    "Accident Insurance Act"
+   ],
+   [
+    "b",
+    "Statutory Accident Benefits Schedule (SABS)"
+   ],
+   [
+    "c",
+    "Highway Traffic Act"
+   ],
+   [
+    "d",
+    "Insurance Companies Act"
+   ]
+  ],
+  "answer": "b",
+  "why": "Accident benefits are set out in the Statutory Accident Benefits Schedule (SABS)."
+ },
+ {
+  "id": 23,
+  "study": 3,
+  "type": "mcq",
+  "q": "How is a dependant defined in relation to accident benefits insurance?",
+  "options": [
+   [
+    "a",
+    "Person who financially supports their entire family"
+   ],
+   [
+    "b",
+    "Person who is not able to exist or sustain themselves without the power or aid of someone else"
+   ],
+   [
+    "c",
+    "Person's pet"
+   ],
+   [
+    "d",
+    "Person or party designated in the policy as the insured"
+   ]
+  ],
+  "answer": "b",
+  "why": "A dependant cannot exist or sustain themselves without another's aid."
+ },
+ {
+  "id": 24,
+  "study": 3,
+  "type": "mcq",
+  "q": "Which statement is true?",
+  "options": [
+   [
+    "a",
+    "Insurers are required to pay income replacement or non-earner benefits, educational expenses, expenses of visitors, and housekeeping and home maintenance expenses to a person who, as the driver, was driving the automobile without a valid driver's licence."
+   ],
+   [
+    "b",
+    "Insurers are required to pay income replacement or non-earner benefits, educational expenses, expenses of visitors, and housekeeping and home maintenance expenses to any person who has made, or who knows of, a material misrepresentation which induced the insurer to enter into the contract of insurance or who intentionally failed to notify the insurer of a change in the risk material to the contract."
+   ],
+   [
+    "c",
+    "Excluded persons are eligible for benefits other than income replacement or non-earner benefits, educational expenses, expenses of visitors, and housekeeping and home maintenance expenses."
+   ],
+   [
+    "d",
+    "Insurers are required to pay income replacement or non-earner benefits, educational expenses, expenses of visitors, and housekeeping and home maintenance expenses to a person who is injured in a car accident, and as the driver, is an excluded driver under the policy."
+   ]
+  ],
+  "answer": "c",
+  "why": "Excluded persons still receive benefits other than IRB/non-earner/education/visitor/housekeeping — e.g., medical and rehabilitation."
+ },
+ {
+  "id": 25,
+  "study": 3,
+  "type": "mcq",
+  "q": "What accident benefit options do Ontario residents have when they are injured in automobile accidents outside Ontario (anywhere in Canada or the United States)?",
+  "options": [
+   [
+    "a",
+    "Ontario residents can choose between the Ontario level benefits and the no-fault benefits available in the jurisdiction where the accident occurred."
+   ],
+   [
+    "b",
+    "Ontario residents do not have any choice. They must claim the Ontario level benefits."
+   ],
+   [
+    "c",
+    "Ontario residents injured in automobile accidents outside Ontario are not entitled to any accident benefit coverage at all."
+   ],
+   [
+    "d",
+    "Ontario residents are only eligible for the level of no-fault benefits available in the jurisdiction where the accident occurred, even if it is less than the Ontario level."
+   ]
+  ],
+  "answer": "a",
+  "why": "Outside Ontario, residents may choose Ontario-level benefits or the jurisdiction's no-fault benefits."
+ },
+ {
+  "id": 26,
+  "study": 3,
+  "type": "mcq",
+  "q": "What is a potential indicator of a staged accident?",
+  "options": [
+   [
+    "a",
+    "The accident occurred in a busy intersection."
+   ],
+   [
+    "b",
+    "The driver is the only passenger in the car at the time of the collision."
+   ],
+   [
+    "c",
+    "Vehicle damage from the collision is minimal, yet all passengers claim soft tissue injuries."
+   ],
+   [
+    "d",
+    "Vehicle damage from the collision is severe and but the only passenger reported no injuries."
+   ]
+  ],
+  "answer": "c",
+  "why": "Minimal damage but everyone claiming soft-tissue injury signals a staged accident."
+ },
+ {
+  "id": 27,
+  "study": 3,
+  "type": "mcq",
+  "q": "In what circumstances are insurers required to pay income replacement or non-earner benefits, educational expenses, expenses of visitors, and housekeeping and home maintenance expenses?",
+  "options": [
+   [
+    "a",
+    "Person is injured in a car accident, and as the driver, is an excluded driver under the policy"
+   ],
+   [
+    "b",
+    "Person is injured in a car accident, and as the driver, knew or ought to have known that they were operating the automobile at the time of the accident without the owner's consent"
+   ],
+   [
+    "c",
+    "Person who is the driver of a car has an accident but refuses to provide a breath sample and is convicted of failure to provide the sample"
+   ],
+   [
+    "d",
+    "Pedestrian who does not have their own insurance policy is hit by a car while crossing the street"
+   ]
+  ],
+  "answer": "d",
+  "why": "A pedestrian without their own policy struck by a car is an insured person entitled to the full benefits; the other options describe excluded persons."
+ },
+ {
+  "id": 28,
+  "study": 3,
+  "type": "mcq",
+  "q": "What amount may an insurer deduct when calculating the amount of weekly income replacement or non-earner benefits payable to an insured person?",
+  "options": [
+   [
+    "a",
+    "Money insureds receive back from the government by claiming medical expenses on their income tax returns"
+   ],
+   [
+    "b",
+    "Money insureds receive as gifts from relatives to help with medical expenses following an automobile accident"
+   ],
+   [
+    "c",
+    "Net payments for loss of income that have been received by the insured person as a result of the accident under the laws of any jurisdiction or under any income continuation plan"
+   ],
+   [
+    "d",
+    "Funds for prescription drugs that insureds have claimed from their employer-sponsored benefit plan"
+   ]
+  ],
+  "answer": "c",
+  "why": "Net loss-of-income payments received because of the accident (any jurisdiction/income-continuation plan) are deductible."
+ },
+ {
+  "id": 29,
+  "study": 3,
+  "type": "mcq",
+  "q": "In Ontario, what must be provided as part of an accident benefit?",
+  "options": [
+   [
+    "a",
+    "Direct compensation–property damage coverage"
+   ],
+   [
+    "b",
+    "Third-party liability coverage"
+   ],
+   [
+    "c",
+    "Medical, rehabilitation, and attendant care benefits"
+   ],
+   [
+    "d",
+    "Uninsured automobile coverage"
+   ]
+  ],
+  "answer": "c",
+  "why": "Medical, rehabilitation, and attendant care benefits must be provided as part of accident benefits."
+ },
+ {
+  "id": 30,
+  "study": 4,
+  "type": "mcq",
+  "q": "When might a motor vehicle accident claims fund cover a property damage loss?",
+  "options": [
+   [
+    "a",
+    "The owner or driver of the car responsible for causing the loss is identified."
+   ],
+   [
+    "b",
+    "The owner or driver of the car responsible for causing the loss is unidentified."
+   ],
+   [
+    "c",
+    "Property damage is never covered by any motor vehicle accident claims fund."
+   ],
+   [
+    "d",
+    "Property damage is always covered by any motor vehicle accident claims fund."
+   ]
+  ],
+  "answer": "a",
+  "why": "The claims fund covers property damage only when the responsible owner/driver is identified — not for unidentified vehicles."
+ },
+ {
+  "id": 31,
+  "study": 4,
+  "type": "mcq",
+  "q": "What statement correctly describes stacking of family protection endorsement limits?",
+  "options": [
+   [
+    "a",
+    "Stacking of limits is not permitted."
+   ],
+   [
+    "b",
+    "An insured can stack limits for up to two policies that have the family protection endorsement."
+   ],
+   [
+    "c",
+    "An insured can stack limits for up to three policies' family protection endorsements."
+   ],
+   [
+    "d",
+    "Stacking of limits is permitted for amounts up to the total damages suffered by the insured."
+   ]
+  ],
+  "answer": "a",
+  "why": "Stacking of family protection limits is not permitted."
+ },
+ {
+  "id": 32,
+  "study": 4,
+  "type": "mcq",
+  "q": "What is another name for a motor vehicle accident claims fund?",
+  "options": [
+   [
+    "a",
+    "Unsatisfied judgment fund"
+   ],
+   [
+    "b",
+    "Unqualified judgment fund"
+   ],
+   [
+    "c",
+    "Automobile insurance fund"
+   ],
+   [
+    "d",
+    "Automobile fund"
+   ]
+  ],
+  "answer": "a",
+  "why": "The MVACF is also called the unsatisfied judgment fund."
+ },
+ {
+  "id": 33,
+  "study": 4,
+  "type": "mcq",
+  "q": "In Ontario, what is the maximum payable amount for property damage to automobile and contents with uninsured automobile coverage?",
+  "options": [
+   [
+    "a",
+    "$15,000"
+   ],
+   [
+    "b",
+    "$25,000"
+   ],
+   [
+    "c",
+    "$50,000"
+   ],
+   [
+    "d",
+    "$100,000"
+   ]
+  ],
+  "answer": "b",
+  "why": "Maximum property damage under uninsured coverage is $25,000."
+ },
+ {
+  "id": 34,
+  "study": 4,
+  "type": "mcq",
+  "q": "What is the deductible applied to property damage and contents in Section 5—Uninsured Automobile Coverage of the OAP 1?",
+  "options": [
+   [
+    "a",
+    "$300"
+   ],
+   [
+    "b",
+    "$500"
+   ],
+   [
+    "c",
+    "$750"
+   ],
+   [
+    "d",
+    "$1,000"
+   ]
+  ],
+  "answer": "a",
+  "why": "The uninsured-coverage property damage deductible is $300."
+ },
+ {
+  "id": 35,
+  "study": 4,
+  "type": "mcq",
+  "q": "What priority payment percentage is attributed to bodily injury payments under uninsured automobile coverage?",
+  "options": [
+   [
+    "a",
+    "5%"
+   ],
+   [
+    "b",
+    "10%"
+   ],
+   [
+    "c",
+    "90%"
+   ],
+   [
+    "d",
+    "95%"
+   ]
+  ],
+  "answer": "d",
+  "why": "Bodily injury has payment priority of 95%; property gets the remaining 5%."
+ },
+ {
+  "id": 36,
+  "study": 4,
+  "type": "mcq",
+  "q": "What compensates an insured awarded a court judgment against a driver who is identified but does not have enough insurance to cover the loss?",
+  "options": [
+   [
+    "a",
+    "Accident benefits"
+   ],
+   [
+    "b",
+    "Third-party liability"
+   ],
+   [
+    "c",
+    "Uninsured motorist"
+   ],
+   [
+    "d",
+    "Family protection"
+   ]
+  ],
+  "answer": "d",
+  "why": "Family protection (OPCF 44R) compensates when an identified at-fault driver is underinsured."
+ },
+ {
+  "id": 37,
+  "study": 4,
+  "type": "mcq",
+  "q": "How can a victim receive payment under a motor vehicle accident claims fund (MVACF) if an uninsured owner and/or driver denies liability?",
+  "options": [
+   [
+    "a",
+    "May require the victim to submit a statutory declaration about the details of the accident"
+   ],
+   [
+    "b",
+    "May require the victim to pay a $1,000 deductible before reimbursing any property damage loss"
+   ],
+   [
+    "c",
+    "May require that the victim to sue and a judgment is rendered before making payment"
+   ],
+   [
+    "d",
+    "May require the victim to complete a statement of loss and provide evidence to support it"
+   ]
+  ],
+  "answer": "a",
+  "why": "The MVACF may require the victim to submit a statutory declaration about the accident details."
+ },
+ {
+  "id": 38,
+  "study": 4,
+  "type": "mcq",
+  "q": "Which Ontario Superior Court of Justice decision set the precedent that a victim does not have to be struck directly by a vehicle to be eligible for damages?",
+  "options": [
+   [
+    "a",
+    "Talbot v. GAN General Insurance Co"
+   ],
+   [
+    "b",
+    "Lewis v. Economical Insurance Group"
+   ],
+   [
+    "c",
+    "Seeman v. Dominion Insurance"
+   ],
+   [
+    "d",
+    "Schmidt v. Halwell Mutual Insurance"
+   ]
+  ],
+  "answer": "a",
+  "why": "Talbot v. GAN held physical contact isn't required — evasive action causing injury counts as being 'struck.'"
+ },
+ {
+  "id": 39,
+  "study": 4,
+  "type": "mcq",
+  "q": "What amount of coverage does the family protection endorsement provide in Ontario?",
+  "options": [
+   [
+    "a",
+    "Provides primary coverage for losses caused by uninsured drivers up to $200,000"
+   ],
+   [
+    "b",
+    "Tops up the limit of uninsured automobile coverage from the provincial minimum limit of $200,000 to the endorsement limit"
+   ],
+   [
+    "c",
+    "Doubles the limit of uninsured automobile coverage from the provincial minimum limit of $100,000 to $200,000"
+   ],
+   [
+    "d",
+    "Provides primary coverage for losses caused by uninsured drivers up to $1 million"
+   ]
+  ],
+  "answer": "b",
+  "why": "Family protection tops up uninsured coverage from the $200,000 minimum to the endorsement limit."
+ },
+ {
+  "id": 40,
+  "study": 5,
+  "type": "mcq",
+  "q": "Where does motor vehicle arson tend to occur?",
+  "options": [
+   [
+    "a",
+    "Isolated locations"
+   ],
+   [
+    "b",
+    "Busy locations"
+   ],
+   [
+    "c",
+    "Locations with a lot of witnesses"
+   ],
+   [
+    "d",
+    "Locations with video surveillance"
+   ]
+  ],
+  "answer": "a",
+  "why": "Vehicle arson tends to occur in isolated locations."
+ },
+ {
+  "id": 41,
+  "study": 5,
+  "type": "mcq",
+  "q": "What type of damage is excluded under the owner's policy?",
+  "options": [
+   [
+    "a",
+    "Mechanical breakdown of the vehicle"
+   ],
+   [
+    "b",
+    "Damage caused by impact with an object"
+   ],
+   [
+    "c",
+    "Vandalism damage to the vehicle"
+   ],
+   [
+    "d",
+    "Earthquake damage to the vehicle"
+   ]
+  ],
+  "answer": "a",
+  "why": "Mechanical breakdown is excluded under the owner's policy."
+ },
+ {
+  "id": 42,
+  "study": 5,
+  "type": "mcq",
+  "q": "What type of theft is covered under all perils but not comprehensive coverage?",
+  "options": [
+   [
+    "a",
+    "Theft by conversion"
+   ],
+   [
+    "b",
+    "Theft by insurance fraud"
+   ],
+   [
+    "c",
+    "Theft by a household member"
+   ],
+   [
+    "d",
+    "Theft by a voluntary parting of title"
+   ]
+  ],
+  "answer": "c",
+  "why": "Theft by a household member is covered only under All Perils, not Comprehensive."
+ },
+ {
+  "id": 43,
+  "study": 5,
+  "type": "mcq",
+  "q": "What is a phantom vehicle?",
+  "options": [
+   [
+    "a",
+    "Vehicle that does not exist or is already wrecked"
+   ],
+   [
+    "b",
+    "Vehicle that has been purchased but not yet delivered to the buyer"
+   ],
+   [
+    "c",
+    "Vehicle that is insured but has a suspension of coverage endorsement (OPCF 16 or SPF 16) attached to the policy"
+   ],
+   [
+    "d",
+    "Vehicle that is owned by a garage"
+   ]
+  ],
+  "answer": "a",
+  "why": "A phantom vehicle is one that does not exist or is already wrecked."
+ },
+ {
+  "id": 44,
+  "study": 5,
+  "type": "mcq",
+  "q": "What losses are covered under specified perils coverage?",
+  "options": [
+   [
+    "a",
+    "Theft by a person who has legal possession of the car under a written agreement"
+   ],
+   [
+    "b",
+    "Theft due to a voluntary fraudulent change in ownership"
+   ],
+   [
+    "c",
+    "Damage caused by impact with an animal"
+   ],
+   [
+    "d",
+    "Damage caused by earthquake"
+   ]
+  ],
+  "answer": "d",
+  "why": "Earthquake is a named specified peril; impact with an animal is not (that's Comprehensive)."
+ },
+ {
+  "id": 45,
+  "study": 5,
+  "type": "mcq",
+  "q": "Lightning strikes Aliyah's car, blowing out all the windows and causing $1,800 damage. Aliyah has specified perils coverage with a $300 deductible. What would her insurer pay?",
+  "options": [
+   [
+    "a",
+    "$0"
+   ],
+   [
+    "b",
+    "$300"
+   ],
+   [
+    "c",
+    "$1,500"
+   ],
+   [
+    "d",
+    "$1,800"
+   ]
+  ],
+  "answer": "c",
+  "why": "Lightning is a specified peril: $1,800 - $300 deductible = $1,500."
+ },
+ {
+  "id": 46,
+  "study": 5,
+  "type": "mcq",
+  "q": "What is salvage?",
+  "options": [
+   [
+    "a",
+    "Remaining value of property after severe damage by fire or other peril"
+   ],
+   [
+    "b",
+    "Remaining value of property after the deductible is paid by an insured"
+   ],
+   [
+    "c",
+    "Amount paid to repair the damaged automobile"
+   ],
+   [
+    "d",
+    "Amount of premium charged for the insurance"
+   ]
+  ],
+  "answer": "a",
+  "why": "Salvage is the remaining value of property after severe damage by an insured peril."
+ },
+ {
+  "id": 47,
+  "study": 5,
+  "type": "mcq",
+  "q": "How many days do insureds (who are not incapacitated) have to notify the insurer in writing of a loss involving the car?",
+  "options": [
+   [
+    "a",
+    "1"
+   ],
+   [
+    "b",
+    "2"
+   ],
+   [
+    "c",
+    "7"
+   ],
+   [
+    "d",
+    "14"
+   ]
+  ],
+  "answer": "c",
+  "why": "A non-incapacitated insured must notify the insurer in writing within 7 days of a loss."
+ },
+ {
+  "id": 48,
+  "study": 5,
+  "type": "mcq",
+  "q": "Which statement correctly describes the outcome if the insured operates the vehicle under the influence of intoxicating liquor or drugs?",
+  "options": [
+   [
+    "a",
+    "The policy will not cover loss or damage to the vehicle."
+   ],
+   [
+    "b",
+    "The policy will only cover the damage to the vehicle if vehicle is owned by a family member."
+   ],
+   [
+    "c",
+    "The policy will only cover the vehicle if this is the driver's first offence."
+   ],
+   [
+    "d",
+    "The policy will only cover the percentage of the damage for which the driver is at fault."
+   ]
+  ],
+  "answer": "a",
+  "why": "Operating impaired voids coverage for loss or damage to the vehicle."
+ },
+ {
+  "id": 49,
+  "study": 5,
+  "type": "mcq",
+  "q": "What is an example of salvage charges that would be covered as an additional benefit under loss or damage coverage?",
+  "options": [
+   [
+    "a",
+    "Expenses involved in recovering property to prevent loss from an insured peril"
+   ],
+   [
+    "b",
+    "Expenses that arise when the automobile is being transported by water and cargo must be jettisoned"
+   ],
+   [
+    "c",
+    "Expenses that arise from fire department charges for attending the scene of a loss"
+   ],
+   [
+    "d",
+    "Expenses for customs duties levied when the automobile suffers a loss in the United States"
+   ]
+  ],
+  "answer": "a",
+  "why": "Salvage charges cover expenses to recover property to prevent further loss from an insured peril."
+ },
+ {
+  "id": 50,
+  "study": 6,
+  "type": "mcq",
+  "q": "What does an underwriter consider as a misrepresentation on an automobile application?",
+  "options": [
+   [
+    "a",
+    "Underestimating the size of the engine and mileage on one's car"
+   ],
+   [
+    "b",
+    "Intentionally not reporting details of a claim"
+   ],
+   [
+    "c",
+    "Forgetting to disclose a ticket recently received"
+   ],
+   [
+    "d",
+    "Guessing the year and make of the car"
+   ]
+  ],
+  "answer": "b",
+  "why": "Intentionally not reporting claim details is a misrepresentation; honest errors or guesses are not."
+ },
+ {
+  "id": 51,
+  "study": 6,
+  "type": "mcq",
+  "q": "What is the difference between an electric vehicle and a hybrid vehicle?",
+  "options": [
+   [
+    "a",
+    "No difference"
+   ],
+   [
+    "b",
+    "Electric vehicle uses a combination of internal combustion engine and electric motor features"
+   ],
+   [
+    "c",
+    "Hybrid vehicle uses a combination of internal combustion engine and electric motor features"
+   ],
+   [
+    "d",
+    "Electric vehicle has a range of 50 km per battery charge, but the hybrid vehicle has a range of 200 km per battery charge"
+   ]
+  ],
+  "answer": "c",
+  "why": "A hybrid combines an internal-combustion engine with an electric motor."
+ },
+ {
+  "id": 52,
+  "study": 6,
+  "type": "mcq",
+  "q": "Which section of the application contains a warning of a penalty when the applicant gives false particulars of a described automobile to be insured, and these particulars are to the prejudice of the insurer?",
+  "options": [
+   [
+    "a",
+    "Driver information"
+   ],
+   [
+    "b",
+    "Rating information"
+   ],
+   [
+    "c",
+    "Insurance coverages applied for"
+   ],
+   [
+    "d",
+    "Declaration of applicant"
+   ]
+  ],
+  "answer": "d",
+  "why": "The Declaration of Applicant section carries the false-particulars penalty warning."
+ },
+ {
+  "id": 53,
+  "study": 6,
+  "type": "mcq",
+  "q": "What is a function of underwriting?",
+  "options": [
+   [
+    "a",
+    "Establishing the terms of the application"
+   ],
+   [
+    "b",
+    "Determining the purchase price of the automobile"
+   ],
+   [
+    "c",
+    "Using actuarial methodology to determine rates for insuring an automobile"
+   ],
+   [
+    "d",
+    "Determining the amount to be paid for a claim"
+   ]
+  ],
+  "answer": "a",
+  "why": "A function of underwriting is establishing the terms on which a risk is accepted."
+ },
+ {
+  "id": 54,
+  "study": 6,
+  "type": "mcq",
+  "q": "What coverage listed in Section 8 of the OAF 1 is not a mandatory coverage?",
+  "options": [
+   [
+    "a",
+    "Accident benefits"
+   ],
+   [
+    "b",
+    "Loss or damage"
+   ],
+   [
+    "c",
+    "Liability"
+   ],
+   [
+    "d",
+    "Uninsured automobile"
+   ]
+  ],
+  "answer": "b",
+  "why": "Loss or damage is the optional coverage in Section 8; liability, AB, and uninsured are mandatory."
+ },
+ {
+  "id": 55,
+  "study": 6,
+  "type": "mcq",
+  "q": "What is an insurer required to do when a policy is issued that differs in any way from the written application?",
+  "options": [
+   [
+    "a",
+    "Notify the insured, in writing, in what ways the policy differs from the application"
+   ],
+   [
+    "b",
+    "Give the insured a 25 percent premium discount"
+   ],
+   [
+    "c",
+    "File a report with the Insurance Bureau of Canada"
+   ],
+   [
+    "d",
+    "Allow the insured to object to the changes by advising the insurer in writing within 14 days or the policy is deemed to cover as it is written"
+   ]
+  ],
+  "answer": "a",
+  "why": "If the policy differs from the application, the insurer must notify the insured in writing of the differences."
+ },
+ {
+  "id": 56,
+  "study": 6,
+  "type": "mcq",
+  "q": "How does an insurer benefit by using a written application signed by the applicant?",
+  "options": [
+   [
+    "a",
+    "The application confirms the broker and agent acted in utmost good faith."
+   ],
+   [
+    "b",
+    "The applicant is not required to disclose all information because of the privacy act."
+   ],
+   [
+    "c",
+    "If the application was made orally, the signed applicant must be received within seven days."
+   ],
+   [
+    "d",
+    "If there exists within the application a misrepresentation, the signed application may be used to establish misrepresentation."
+   ]
+  ],
+  "answer": "d",
+  "why": "A signed application can be used to establish misrepresentation if one exists."
+ },
+ {
+  "id": 57,
+  "study": 6,
+  "type": "mcq",
+  "q": "What is underwriting?",
+  "options": [
+   [
+    "a",
+    "Consideration of the acceptance or rejection of a risk"
+   ],
+   [
+    "b",
+    "Solely the pricing mechanism of insurance"
+   ],
+   [
+    "c",
+    "Terms of the policy if the risk is declined"
+   ],
+   [
+    "d",
+    "Settlement of claims under the policy"
+   ]
+  ],
+  "answer": "a",
+  "why": "Underwriting is the consideration of acceptance or rejection of a risk."
+ },
+ {
+  "id": 58,
+  "study": 6,
+  "type": "mcq",
+  "q": "What type of coverages apply under the owner's policy (OAP 1) in Ontario when another motorist is responsible for personal injuries to the insured, injuries to a pedestrian, and damage to the insured's automobile?",
+  "options": [
+   [
+    "a",
+    "Liability, uninsured automobile coverage, and comprehensive"
+   ],
+   [
+    "b",
+    "Liability, direct compensation, and uninsured automobile coverage"
+   ],
+   [
+    "c",
+    "Liability, direct compensation, and collision"
+   ],
+   [
+    "d",
+    "Liability, direct compensation, and accident benefits"
+   ]
+  ],
+  "answer": "d",
+  "why": "When another motorist is responsible: accident benefits (insured's injuries), direct compensation (auto damage), and liability all respond."
+ },
+ {
+  "id": 59,
+  "study": 6,
+  "type": "mcq",
+  "q": "What is accomplished using an endorsement?",
+  "options": [
+   [
+    "a",
+    "Terminating a policy mid-term"
+   ],
+   [
+    "b",
+    "Lapsing a policy on renewal"
+   ],
+   [
+    "c",
+    "Limiting insurers' exposures under the policy for certain risks"
+   ],
+   [
+    "d",
+    "Changing statutory conditions under the policy"
+   ]
+  ],
+  "answer": "c",
+  "why": "An endorsement can limit the insurer's exposure for certain risks; it cannot change statutory conditions."
+ },
+ {
+  "id": 60,
+  "study": 7,
+  "type": "mcq",
+  "q": "What is driving experience?",
+  "options": [
+   [
+    "a",
+    "Number of years licensed"
+   ],
+   [
+    "b",
+    "Number of cars owned in a lifetime"
+   ],
+   [
+    "c",
+    "Vehicle usage"
+   ],
+   [
+    "d",
+    "Territory and distance driven annually"
+   ]
+  ],
+  "answer": "a",
+  "why": "Driving experience is measured by number of years licensed."
+ },
+ {
+  "id": 61,
+  "study": 7,
+  "type": "mcq",
+  "q": "What statement correctly describes file and use following an adjudication period?",
+  "options": [
+   [
+    "a",
+    "The board cannot challenge the rates."
+   ],
+   [
+    "b",
+    "The board can challenge the rates within a period of time, usually 90 to 120 days."
+   ],
+   [
+    "c",
+    "Following the period of time, the insurer can use the rates as they are deemed to be approved."
+   ],
+   [
+    "d",
+    "The insurers always try to file rate increases with the rate board."
+   ]
+  ],
+  "answer": "c",
+  "why": "Under file-and-use with adjudication, after the challenge window unchallenged rates are deemed approved and can be used."
+ },
+ {
+  "id": 62,
+  "study": 7,
+  "type": "mcq",
+  "q": "What factor affects the premium of an automobile insurance policy?",
+  "options": [
+   [
+    "a",
+    "Type and model of automobile"
+   ],
+   [
+    "b",
+    "Existence of a lien on the automobile"
+   ],
+   [
+    "c",
+    "Insured's friend who occasionally borrows the vehicle"
+   ],
+   [
+    "d",
+    "Number of persons in the household"
+   ]
+  ],
+  "answer": "a",
+  "why": "The type and model of automobile affects the premium."
+ },
+ {
+  "id": 63,
+  "study": 7,
+  "type": "mcq",
+  "q": "CLEAR (Canadian Loss Experience Automobile Rating) is based on what factor?",
+  "options": [
+   [
+    "a",
+    "Likelihood of the vehicle being involved in a claim and how much repair would cost"
+   ],
+   [
+    "b",
+    "Purchase price of the vehicle and the amount it would cost to replace or repair it"
+   ],
+   [
+    "c",
+    "Manufacturer's suggested retail price of the vehicle if in an accident"
+   ],
+   [
+    "d",
+    "Territory the vehicle is in and how attractive the vehicle is to thieves"
+   ]
+  ],
+  "answer": "a",
+  "why": "CLEAR rates a vehicle on its claim likelihood and repair cost."
+ },
+ {
+  "id": 64,
+  "study": 7,
+  "type": "mcq",
+  "q": "What is the difference between usage-based insurance rating and traditional rating?",
+  "options": [
+   [
+    "a",
+    "In usage-based insurance, driving behaviours and mileage are tracked so that the mileage can become a variable factor and used in combination with other factors to calculate the premium."
+   ],
+   [
+    "b",
+    "Traditional rating makes premium prices more individualized because it uses actuarial studies of aggregated historical data (law of large numbers) to produce rating factors."
+   ],
+   [
+    "c",
+    "Usage-based insurance rating results in higher premiums because there are less discounts available for drivers."
+   ],
+   [
+    "d",
+    "Traditional rating results in lower premiums."
+   ]
+  ],
+  "answer": "a",
+  "why": "Usage-based insurance tracks driving behaviour and mileage so mileage becomes a variable rating factor."
+ },
+ {
+  "id": 65,
+  "study": 7,
+  "type": "mcq",
+  "q": "According to the law of large numbers, the degree of uncertainty is reduced as what increases?",
+  "options": [
+   [
+    "a",
+    "Frequency of the events"
+   ],
+   [
+    "b",
+    "Cost of the type of risk"
+   ],
+   [
+    "c",
+    "Size of the type of risk"
+   ],
+   [
+    "d",
+    "Location where the events occur"
+   ]
+  ],
+  "answer": "a",
+  "why": "The law of large numbers reduces uncertainty as the number (frequency) of events increases."
+ },
+ {
+  "id": 66,
+  "study": 7,
+  "type": "mcq",
+  "q": "What term describes the forecasting of the increase or decrease of loss costs for the period for which premiums are calculated?",
+  "options": [
+   [
+    "a",
+    "Actuary forecasting"
+   ],
+   [
+    "b",
+    "Projected loss forecasting"
+   ],
+   [
+    "c",
+    "Rating forecasting"
+   ],
+   [
+    "d",
+    "Trending"
+   ]
+  ],
+  "answer": "d",
+  "why": "Trending forecasts the rise or fall in loss costs for the period premiums cover."
+ },
+ {
+  "id": 67,
+  "study": 7,
+  "type": "mcq",
+  "q": "What province has NOT established a rate board to control automobile insurance rates?",
+  "options": [
+   [
+    "a",
+    "New Brunswick"
+   ],
+   [
+    "b",
+    "Newfoundland"
+   ],
+   [
+    "c",
+    "Nova Scotia"
+   ],
+   [
+    "d",
+    "Saskatchewan"
+   ]
+  ],
+  "answer": "d",
+  "why": "Saskatchewan has not established a rate board; the board provinces listed exclude it."
+ },
+ {
+  "id": 68,
+  "study": 7,
+  "type": "mcq",
+  "q": "How many levels of automation have been identified by the Society of Automotive Engineers (SAE) International?",
+  "options": [
+   [
+    "a",
+    "Four"
+   ],
+   [
+    "b",
+    "Five"
+   ],
+   [
+    "c",
+    "Six"
+   ],
+   [
+    "d",
+    "Seven"
+   ]
+  ],
+  "answer": "c",
+  "why": "SAE International defines six levels of automation (0-5)."
+ },
+ {
+  "id": 69,
+  "study": 7,
+  "type": "mcq",
+  "q": "Some automobiles are more attractive to thieves than others, but the incidence of theft is also influenced by what factor?",
+  "options": [
+   [
+    "a",
+    "Principal driver"
+   ],
+   [
+    "b",
+    "Territory in which the automobile is normally operated"
+   ],
+   [
+    "c",
+    "Registered owner of the automobile"
+   ],
+   [
+    "d",
+    "Number of occasional drivers"
+   ]
+  ],
+  "answer": "b",
+  "why": "Theft incidence is also influenced by the territory where the vehicle is operated."
+ },
+ {
+  "id": 70,
+  "study": 8,
+  "type": "mcq",
+  "q": "Which statement correctly describes the termination of an owner's policy according to the statutory conditions?",
+  "options": [
+   [
+    "a",
+    "Only the insurer may terminate the policy mid-term."
+   ],
+   [
+    "b",
+    "The policy may be terminated by either the insured or the insurer, provided certain conditions are met."
+   ],
+   [
+    "c",
+    "Once the policy has been issued, it can be terminated only if the insured gets rid of the automobile or gives up their driver's licence."
+   ],
+   [
+    "d",
+    "Only the insured may terminate the policy after it has been issued."
+   ]
+  ],
+  "answer": "b",
+  "why": "Either the insured or the insurer may terminate the policy, provided the conditions are met."
+ },
+ {
+  "id": 71,
+  "study": 8,
+  "type": "mcq",
+  "q": "Which type of vehicle use is prohibited under the statutory conditions?",
+  "options": [
+   [
+    "a",
+    "Parent using the car to drive members of her daughter's sports team to a game"
+   ],
+   [
+    "b",
+    "Driver using the automobile for street racing"
+   ],
+   [
+    "c",
+    "Insured's sister speeding 10 km/h over the speed limit on the highway"
+   ],
+   [
+    "d",
+    "Driver using the car while she is qualified and authorized to drive"
+   ]
+  ],
+  "answer": "b",
+  "why": "Street racing is a prohibited use under the statutory conditions."
+ },
+ {
+  "id": 72,
+  "study": 8,
+  "type": "mcq",
+  "q": "Anton is driving his car in an illegal street race when he loses control and collides with a pole, which causes $5,000 of damage to his car. How will Anton's policy respond to the loss?",
+  "options": [
+   [
+    "a",
+    "Pay the loss in full"
+   ],
+   [
+    "b",
+    "Pay the loss but deduct a $1,000 penalty charge for the racing conviction"
+   ],
+   [
+    "c",
+    "Pay the loss but subrogate against Anton"
+   ],
+   [
+    "d",
+    "Not pay the loss because racing is a prohibited use under the statutory conditions"
+   ]
+  ],
+  "answer": "d",
+  "why": "Racing is a prohibited use, so the policy will not pay the own-damage loss."
+ },
+ {
+  "id": 73,
+  "study": 8,
+  "type": "mcq",
+  "q": "Miguel is driving home from work. While he is stopped at an intersection for a red light, the driver behind him fails to stop in time and collides with his rear bumper. Miguel's car is drivable, but it has damage that will need to be repaired. What should Miguel do?",
+  "options": [
+   [
+    "a",
+    "Give prompt written notice to the insurer of the accident and/or resulting claim"
+   ],
+   [
+    "b",
+    "Attempt to settle the loss directly with the other driver without involving his insurer"
+   ],
+   [
+    "c",
+    "Assume liability for the collision"
+   ],
+   [
+    "d",
+    "Accept the other driver's apology for causing the loss and his offer to pay to repair Miguel's damage himself"
+   ]
+  ],
+  "answer": "a",
+  "why": "Miguel should give prompt written notice of the accident/claim to his insurer."
+ },
+ {
+  "id": 74,
+  "study": 8,
+  "type": "mcq",
+  "q": "After an insured automobile has been damaged in an accident, whose responsibility is it to protect the automobile from further damage?",
+  "options": [
+   [
+    "a",
+    "Adjuster"
+   ],
+   [
+    "b",
+    "Insured"
+   ],
+   [
+    "c",
+    "Insurer"
+   ],
+   [
+    "d",
+    "Person who caused the damage"
+   ]
+  ],
+  "answer": "b",
+  "why": "The insured is responsible for protecting the automobile from further damage."
+ },
+ {
+  "id": 75,
+  "study": 8,
+  "type": "mcq",
+  "q": "What does an insurer consider to be a material change in risk?",
+  "options": [
+   [
+    "a",
+    "Insured installs a bicycle rack on the car"
+   ],
+   [
+    "b",
+    "Insured borrows a friend's car"
+   ],
+   [
+    "c",
+    "Insured pays off their car loan"
+   ],
+   [
+    "d",
+    "Insured begins using their car to drive for Uber"
+   ]
+  ],
+  "answer": "d",
+  "why": "Using the car to drive for Uber is a material change in risk."
+ },
+ {
+  "id": 76,
+  "study": 8,
+  "type": "mcq",
+  "q": "The statutory conditions require an insurer to pay insurance money for which it is liable within what time period?",
+  "options": [
+   [
+    "a",
+    "Within 60 days after the date of accident"
+   ],
+   [
+    "b",
+    "Within 60 days after the date the accident was reported by the insured"
+   ],
+   [
+    "c",
+    "Within 60 days after it receives the proof of loss submitted by the insured"
+   ],
+   [
+    "d",
+    "Within 60 days after the date of the accident or within 60 days after the repairs are started if the insurer chooses to repair the damaged automobile"
+   ]
+  ],
+  "answer": "c",
+  "why": "The insurer must pay within 60 days after receiving the proof of loss."
+ },
+ {
+  "id": 77,
+  "study": 8,
+  "type": "mcq",
+  "q": "What happens if the insured has overpaid their insurance premium based on being incorrectly classified under the insurer's risk classification system?",
+  "options": [
+   [
+    "a",
+    "Insurer must refund the premium in full"
+   ],
+   [
+    "b",
+    "Insurer must refund the overpayment with interest"
+   ],
+   [
+    "c",
+    "Insurer can keep the overpayment"
+   ],
+   [
+    "d",
+    "Insurer must renew the policy with a premium discount"
+   ]
+  ],
+  "answer": "b",
+  "why": "An overpayment from incorrect classification must be refunded with interest."
+ },
+ {
+  "id": 78,
+  "study": 9,
+  "type": "mcq",
+  "q": "Amal is considering ways to supplement her income using her car. Which of the following statements correctly describes a use of her car that would be covered?",
+  "options": [
+   [
+    "a",
+    "She can drive for a taxi company using her own car but must notify her insurer."
+   ],
+   [
+    "b",
+    "She can make deliveries using her own car and will be covered under her regular owner's policy."
+   ],
+   [
+    "c",
+    "She can drive for a transportation network company but must have permission from her insurer."
+   ],
+   [
+    "d",
+    "She can make deliveries using her own car and will be covered under the courier company's garage policy."
+   ]
+  ],
+  "answer": "c",
+  "why": "Driving for a TNC is covered only with the insurer's permission (a ridesharing endorsement)."
+ },
+ {
+  "id": 79,
+  "study": 9,
+  "type": "mcq",
+  "q": "What is carsharing?",
+  "options": [
+   [
+    "a",
+    "Arrangement set up by means of a website or mobile app in which a passenger travels in a private vehicle driven by its owner, for free or for a fee"
+   ],
+   [
+    "b",
+    "Arrangement where a driver leases a car on a short-term basis from a car rental company"
+   ],
+   [
+    "c",
+    "Arrangement set up by means of a website or mobile app that links renters and car owners to arrange peer-to-peer car rental"
+   ],
+   [
+    "d",
+    "Arrangement where an insured uses a temporary substitute automobile while the described automobile is in the shop for repair"
+   ]
+  ],
+  "answer": "c",
+  "why": "Carsharing links renters and owners for peer-to-peer car rental via an app or website."
+ },
+ {
+  "id": 80,
+  "study": 9,
+  "type": "mcq",
+  "q": "What is an eligibility criterion for drivers to get coverage under a ridesharing endorsement?",
+  "options": [
+   [
+    "a",
+    "Have a standard owner's policy with the addition of a permission to carry paying passengers endorsement"
+   ],
+   [
+    "b",
+    "Be contracted with a transportation network company"
+   ],
+   [
+    "c",
+    "File proof of financial responsibility with the superintendent of insurance (or comparable provincial insurance regulator) for $2 million"
+   ],
+   [
+    "d",
+    "Have an umbrella liability policy with a limit of $2 million"
+   ]
+  ],
+  "answer": "b",
+  "why": "A ridesharing-endorsement driver must be contracted with a transportation network company."
+ },
+ {
+  "id": 81,
+  "study": 9,
+  "type": "mcq",
+  "q": "Within what period of time should the insured notify the insurer of the possession of a newly acquired automobile?",
+  "options": [
+   [
+    "a",
+    "14 hours"
+   ],
+   [
+    "b",
+    "14 days"
+   ],
+   [
+    "c",
+    "24 days"
+   ],
+   [
+    "d",
+    "24 hours"
+   ]
+  ],
+  "answer": "b",
+  "why": "A newly acquired automobile must be reported to the insurer within 14 days."
+ },
+ {
+  "id": 82,
+  "study": 9,
+  "type": "mcq",
+  "q": "Why is it a mistake to remove a vehicle from a policy immediately after it has been destroyed or stolen?",
+  "options": [
+   [
+    "a",
+    "Because this also eliminates the extended benefit provided for the temporary substitute automobile that the insured may be operating at the time"
+   ],
+   [
+    "b",
+    "Because this invalidates accident benefits under the policy"
+   ],
+   [
+    "c",
+    "Because this means the insured will have to immediately cancel the policy and pay a short rate penalty for early cancellation"
+   ],
+   [
+    "d",
+    "Because this invalidates the claim for the described automobile"
+   ]
+  ],
+  "answer": "a",
+  "why": "Removing a destroyed/stolen vehicle early also eliminates the temporary-substitute-auto benefit."
+ },
+ {
+  "id": 83,
+  "study": 9,
+  "type": "mcq",
+  "q": "What is an example of vicarious liability?",
+  "options": [
+   [
+    "a",
+    "Employer is responsible for the actions of its employee"
+   ],
+   [
+    "b",
+    "Restaurant patron is responsible for the actions of the other patrons"
+   ],
+   [
+    "c",
+    "Insurer is responsible for the actions of its insureds"
+   ],
+   [
+    "d",
+    "Wife is responsible for the actions of her spouse"
+   ]
+  ],
+  "answer": "a",
+  "why": "Vicarious liability: an employer is responsible for its employee's actions."
+ },
+ {
+  "id": 84,
+  "study": 9,
+  "type": "mcq",
+  "q": "Sunita's automobile policy has liability coverage on two automobiles: $300,000 on one vehicle and $400,000 on the other. If she is driving a friend's vehicle and is involved in an accident, what is the most her insurer will pay?",
+  "options": [
+   [
+    "a",
+    "$100,000"
+   ],
+   [
+    "b",
+    "$400,000"
+   ],
+   [
+    "c",
+    "$700,000"
+   ],
+   [
+    "d",
+    "$750,000"
+   ]
+  ],
+  "answer": "b",
+  "why": "Driving a non-owned vehicle, the insurer pays the highest single limit ($400,000), not the sum."
+ },
+ {
+  "id": 85,
+  "study": 9,
+  "type": "mcq",
+  "q": "What is NOT considered a war risk activity under a war risk exclusion?",
+  "options": [
+   [
+    "a",
+    "Bombardment"
+   ],
+   [
+    "b",
+    "Invasion"
+   ],
+   [
+    "c",
+    "Insurrection"
+   ],
+   [
+    "d",
+    "Vandalism"
+   ]
+  ],
+  "answer": "d",
+  "why": "Vandalism is not a war-risk activity; bombardment, invasion, and insurrection are."
+ },
+ {
+  "id": 86,
+  "study": 9,
+  "type": "mcq",
+  "q": "What is ridesharing?",
+  "options": [
+   [
+    "a",
+    "Arrangement set up by means of a website or mobile app in which a passenger travels in a private vehicle driven by its owner, for free or for a fee"
+   ],
+   [
+    "b",
+    "Arrangement where a driver leases a car on a short-term basis from a car rental company"
+   ],
+   [
+    "c",
+    "Arrangement set up by means of a website or mobile app that links renters and car owners to arrange peer-to-peer car rental"
+   ],
+   [
+    "d",
+    "Arrangement where an insured uses a temporary substitute automobile while the described automobile is in the shop for repair"
+   ]
+  ],
+  "answer": "a",
+  "why": "Ridesharing: a passenger travels in a private vehicle driven by its owner, for free or a fee."
+ },
+ {
+  "id": 87,
+  "study": 9,
+  "type": "mcq",
+  "q": "If there is an accident while a car is being rented in a carsharing arrangement (peer-to-peer rental), what policy will cover the loss?",
+  "options": [
+   [
+    "a",
+    "Commercial insurance policy attached to the car"
+   ],
+   [
+    "b",
+    "Garage policy attached to the car"
+   ],
+   [
+    "c",
+    "Owner's policy attached to the car"
+   ],
+   [
+    "d",
+    "Non-owned automobile policy of the renter"
+   ]
+  ],
+  "answer": "c",
+  "why": "In a peer-to-peer carsharing accident, the owner's policy attached to the car responds."
+ },
+ {
+  "id": 88,
+  "study": 10,
+  "type": "mcq",
+  "q": "What constitutes a commercial exposure?",
+  "options": [
+   [
+    "a",
+    "Automobiles used on behalf of volunteer organizations, driven by volunteer drivers to transport individuals"
+   ],
+   [
+    "b",
+    "Taxi used to transport passengers for compensation"
+   ],
+   [
+    "c",
+    "Private car used by one employee to drive other employees from the parking lot to their workplace in a car-pooling arrangement"
+   ],
+   [
+    "d",
+    "Volunteer driver delivering hot meals to people in their homes"
+   ]
+  ],
+  "answer": "b",
+  "why": "A taxi carrying passengers for compensation is a commercial exposure."
+ },
+ {
+  "id": 89,
+  "study": 10,
+  "type": "mcq",
+  "q": "Eva has past legal troubles from driving without insurance. As a result, she must file proof of financial responsibility to obtain a driver's licence for commercial purposes, but she does not own a car. Which type of policy can she purchase?",
+  "options": [
+   [
+    "a",
+    "Non-owned automobile policy"
+   ],
+   [
+    "b",
+    "Driver's policy"
+   ],
+   [
+    "c",
+    "Garage policy"
+   ],
+   [
+    "d",
+    "Excess liability policy"
+   ]
+  ],
+  "answer": "b",
+  "why": "Needing proof of financial responsibility but owning no car calls for a driver's policy."
+ },
+ {
+  "id": 90,
+  "study": 10,
+  "type": "mcq",
+  "q": "When does an insurer consider using endorsement 13C, restricting glass?",
+  "options": [
+   [
+    "a",
+    "Insured drives frequently on gravel roads"
+   ],
+   [
+    "b",
+    "Insured's windshield has unrepaired damage"
+   ],
+   [
+    "c",
+    "Insured has had a history of collision claims"
+   ],
+   [
+    "d",
+    "Insured has an expensive windshield"
+   ]
+  ],
+  "answer": "b",
+  "why": "Endorsement 13C (restricting glass) is used when the windshield has unrepaired damage."
+ },
+ {
+  "id": 91,
+  "study": 10,
+  "type": "mcq",
+  "q": "Coverage for emergency road service (OPCF 35) endorsement will typically include which coverage?",
+  "options": [
+   [
+    "a",
+    "Mechanical labour at the garage the vehicle is towed to (up to a specified time limit)"
+   ],
+   [
+    "b",
+    "Costs to repair the disabled vehicle and make it roadworthy (up to a specified limit)"
+   ],
+   [
+    "c",
+    "Delivery of gas, oil, a battery, or a replacement tire (but not the cost of these or similar items)"
+   ],
+   [
+    "d",
+    "Maintenance costs for the car, such as oil changes and brake pad replacement (up to a specified limit)"
+   ]
+  ],
+  "answer": "c",
+  "why": "OPCF 35 emergency road service delivers gas, oil, a battery, or a tire — but not the cost of those items."
+ },
+ {
+  "id": 92,
+  "study": 10,
+  "type": "mcq",
+  "q": "When applying endorsement 16, suspension of coverage, what coverage is suspended?",
+  "options": [
+   [
+    "a",
+    "Accident benefits coverage"
+   ],
+   [
+    "b",
+    "Collision during use or operation of the described automobile"
+   ],
+   [
+    "c",
+    "Non-owned automobile coverage"
+   ],
+   [
+    "d",
+    "Comprehensive coverage on the described automobile"
+   ]
+  ],
+  "answer": "b",
+  "why": "OPCF 16 suspends the in-use coverages, such as collision during use or operation."
+ },
+ {
+  "id": 93,
+  "study": 10,
+  "type": "mcq",
+  "q": "Which statement correctly describes automobile insurance endorsements?",
+  "options": [
+   [
+    "a",
+    "The insured must sign all endorsements enhancing or adding coverage for them to be valid."
+   ],
+   [
+    "b",
+    "The insured must sign all endorsements reducing or restricting coverage for them to be valid."
+   ],
+   [
+    "c",
+    "The insured must sign all endorsements relating to loss of use and non-owned automobiles for them to be valid."
+   ],
+   [
+    "d",
+    "The insured must sign all endorsements for them to be valid."
+   ]
+  ],
+  "answer": "b",
+  "why": "The insured must sign endorsements that reduce or restrict coverage for them to be valid."
+ },
+ {
+  "id": 94,
+  "study": 10,
+  "type": "mcq",
+  "q": "What correctly describes the liability for damage to non-owned vehicles (OPCF 27 series) endorsement?",
+  "options": [
+   [
+    "a",
+    "Provides direct damage coverage for physical damage to the rented vehicle"
+   ],
+   [
+    "b",
+    "Provides legal liability protection for the driver if the driver is responsible for the damages or assumes responsibility for the damages to a rented vehicle"
+   ],
+   [
+    "c",
+    "Is only available in Ontario"
+   ],
+   [
+    "d",
+    "Extends direct compensation-property damage coverage from the normal named insured and spouse offered under the basic policy wording to those individuals listed on this endorsement"
+   ]
+  ],
+  "answer": "b",
+  "why": "OPCF 27 provides legal-liability protection if the driver is responsible for damage to a rented vehicle."
+ },
+ {
+  "id": 95,
+  "study": 10,
+  "type": "mcq",
+  "q": "What is NOT one of the changes that can be made under the alteration (changes) endorsement (OPCF 25A)?",
+  "options": [
+   [
+    "a",
+    "Addition of an automobile"
+   ],
+   [
+    "b",
+    "Change of name"
+   ],
+   [
+    "c",
+    "Change of ownership"
+   ],
+   [
+    "d",
+    "Deletion of an automobile"
+   ]
+  ],
+  "answer": "c",
+  "why": "A change of ownership cannot be made by the alteration endorsement (OPCF 25A) — it requires a new policy."
+ },
+ {
+  "id": 96,
+  "study": 11,
+  "type": "mcq",
+  "q": "The Ontario Insurance Act (Section 238) gives the CEO of the Financial Services Regulatory Authority (FSRA) specific authority to do what?",
+  "options": [
+   [
+    "a",
+    "Establish requirements that must be met before an insurer declines to issue, terminates, or refuses to renew a contract of automobile insurance"
+   ],
+   [
+    "b",
+    "Determine the rate to charge for the mandatory third-party liability automobile insurance"
+   ],
+   [
+    "c",
+    "Determine the capitalizing requirements necessary for establishing an insurance company in the province of Ontario"
+   ],
+   [
+    "d",
+    "Establish the minimum limits of third-party liability insurance that insureds in Ontario must purchase"
+   ]
+  ],
+  "answer": "a",
+  "why": "Insurance Act s.238 lets FSRA's CEO set requirements before an insurer declines, terminates, or refuses to renew auto coverage."
+ },
+ {
+  "id": 97,
+  "study": 11,
+  "type": "mcq",
+  "q": "What does a car year measure?",
+  "options": [
+   [
+    "a",
+    "An insurer's exposure"
+   ],
+   [
+    "b",
+    "Year the insured vehicle was made"
+   ],
+   [
+    "c",
+    "Condition of the insured vehicle"
+   ],
+   [
+    "d",
+    "Mileage on the insured vehicle"
+   ]
+  ],
+  "answer": "a",
+  "why": "A car year measures an insurer's exposure."
+ },
+ {
+  "id": 98,
+  "study": 11,
+  "type": "mcq",
+  "q": "Who solely makes the decision to transfer a risk to the Plan de répartition des risques (PRR)?",
+  "options": [
+   [
+    "a",
+    "Insurer"
+   ],
+   [
+    "b",
+    "Insured"
+   ],
+   [
+    "c",
+    "Broker"
+   ],
+   [
+    "d",
+    "Groupement des assureurs automobiles"
+   ]
+  ],
+  "answer": "a",
+  "why": "Only the insurer decides to transfer a risk to the Quebec PRR."
+ },
+ {
+  "id": 99,
+  "study": 11,
+  "type": "mcq",
+  "q": "What organization administers the Quebec risk sharing plan?",
+  "options": [
+   [
+    "a",
+    "Société l'assurance automobile du Québec"
+   ],
+   [
+    "b",
+    "Facility Association"
+   ],
+   [
+    "c",
+    "Insurance Bureau of Canada"
+   ],
+   [
+    "d",
+    "Groupement des assureurs automobiles"
+   ]
+  ],
+  "answer": "d",
+  "why": "The Groupement des assureurs automobiles administers the Quebec risk-sharing plan."
+ },
+ {
+  "id": 100,
+  "study": 11,
+  "type": "mcq",
+  "q": "Which legislative authority deals with federal licensing and supervision of insurance companies?",
+  "options": [
+   [
+    "a",
+    "Minister of transportation"
+   ],
+   [
+    "b",
+    "Superintendent of insurance"
+   ],
+   [
+    "c",
+    "Office of the Superintendent of Financial Institutions"
+   ],
+   [
+    "d",
+    "Lieutenant Governor in Council"
+   ]
+  ],
+  "answer": "c",
+  "why": "OSFI handles federal licensing and supervision of insurance companies."
+ },
+ {
+  "id": 101,
+  "study": 11,
+  "type": "mcq",
+  "q": "Who oversees agent and broker licensing pursuant to the provincial and territorial insurance acts?",
+  "options": [
+   [
+    "a",
+    "Superintendent of banks"
+   ],
+   [
+    "b",
+    "Provincial or territorial regulatory authority"
+   ],
+   [
+    "c",
+    "Premier of the province"
+   ],
+   [
+    "d",
+    "Prime minister of Canada"
+   ]
+  ],
+  "answer": "b",
+  "why": "The provincial or territorial regulatory authority oversees agent and broker licensing."
+ },
+ {
+  "id": 102,
+  "study": 11,
+  "type": "mcq",
+  "q": "How many days' notice must the insurer provide the named insured if it does not intend to renew a contract or intends to renew a contract on varied terms?",
+  "options": [
+   [
+    "a",
+    "7"
+   ],
+   [
+    "b",
+    "30"
+   ],
+   [
+    "c",
+    "45"
+   ],
+   [
+    "d",
+    "60"
+   ]
+  ],
+  "answer": "b",
+  "why": "At least 30 days' notice is required for non-renewal or renewal on varied terms."
+ },
+ {
+  "id": 103,
+  "study": 11,
+  "type": "mcq",
+  "q": "What do residual markets refer to from an underwriting standpoint?",
+  "options": [
+   [
+    "a",
+    "Markets that ensure insurance availability for all uninsured drivers"
+   ],
+   [
+    "b",
+    "Markets that are immediately available to brokers/agents and the public"
+   ],
+   [
+    "c",
+    "Special programs to ensure insurance availability for less desirable/more hazardous risks"
+   ],
+   [
+    "d",
+    "Special programs to encourage insurance for the more desirable/less hazardous risks"
+   ]
+  ],
+  "answer": "c",
+  "why": "Residual markets are programs ensuring availability for less desirable / more hazardous risks."
+ },
+ {
+  "id": 104,
+  "study": 12,
+  "type": "mcq",
+  "q": "What are the two ways automobile insurance is distributed in Canada?",
+  "options": [
+   [
+    "a",
+    "By direct writers and direct response companies"
+   ],
+   [
+    "b",
+    "By private insurance companies and Crown corporations"
+   ],
+   [
+    "c",
+    "By direct writers and brokers or agents"
+   ],
+   [
+    "d",
+    "By brokers and agents"
+   ]
+  ],
+  "answer": "c",
+  "why": "Auto insurance is distributed by direct writers and by brokers/agents."
+ },
+ {
+  "id": 105,
+  "study": 12,
+  "type": "mcq",
+  "q": "What jurisdiction has a private insurance system with direct compensation?",
+  "options": [
+   [
+    "a",
+    "Yukon"
+   ],
+   [
+    "b",
+    "British Columbia"
+   ],
+   [
+    "c",
+    "Ontario"
+   ],
+   [
+    "d",
+    "Saskatchewan"
+   ]
+  ],
+  "answer": "c",
+  "why": "Ontario is a private system with direct compensation."
+ },
+ {
+  "id": 106,
+  "study": 12,
+  "type": "mcq",
+  "q": "Which statement correctly describes automobile insurance in Quebec?",
+  "options": [
+   [
+    "a",
+    "Both bodily injury and property damage claims are covered by the Quebec government compensation plan."
+   ],
+   [
+    "b",
+    "Bodily injury claims are covered by a government compensation plan, and property damage claims are covered by standard automobile policies issued by private insurance companies."
+   ],
+   [
+    "c",
+    "Both bodily injury and property damage coverages could be purchased by the insured from either the Quebec government insurer or a private company."
+   ],
+   [
+    "d",
+    "Both bodily injury and property damage claims are covered by private insurance companies."
+   ]
+  ],
+  "answer": "b",
+  "why": "In Quebec, bodily injury is covered by the government plan and property damage by private insurers."
+ },
+ {
+  "id": 107,
+  "study": 12,
+  "type": "mcq",
+  "q": "What deductible will apply under direct compensation-property damage (DCPD) coverage if an insured is 50 percent at fault and the policy shows a $500 deductible under DCPD coverage?",
+  "options": [
+   [
+    "a",
+    "$0"
+   ],
+   [
+    "b",
+    "$250"
+   ],
+   [
+    "c",
+    "$500"
+   ],
+   [
+    "d",
+    "$1,000"
+   ]
+  ],
+  "answer": "b",
+  "why": "50% at fault on a $500 DCPD deductible = $250."
+ },
+ {
+  "id": 108,
+  "study": 12,
+  "type": "mcq",
+  "q": "What is the name of the government automobile insurance plan in Manitoba?",
+  "options": [
+   [
+    "a",
+    "Autoplan"
+   ],
+   [
+    "b",
+    "Autopac"
+   ],
+   [
+    "c",
+    "Auto Fund"
+   ],
+   [
+    "d",
+    "SAAQ"
+   ]
+  ],
+  "answer": "b",
+  "why": "Manitoba's government plan is Autopac."
+ },
+ {
+  "id": 109,
+  "study": 12,
+  "type": "mcq",
+  "q": "What jurisdiction has a private insurance system with tort coverage?",
+  "options": [
+   [
+    "a",
+    "Northwest Territories"
+   ],
+   [
+    "b",
+    "British Columbia"
+   ],
+   [
+    "c",
+    "Ontario"
+   ],
+   [
+    "d",
+    "Nova Scotia"
+   ]
+  ],
+  "answer": "d",
+  "why": "Nova Scotia is a private system with tort coverage."
+ },
+ {
+  "id": 110,
+  "study": 12,
+  "type": "mcq",
+  "q": "In which province is accident benefits an optional automobile insurance coverage?",
+  "options": [
+   [
+    "a",
+    "Ontario"
+   ],
+   [
+    "b",
+    "Newfoundland and Labrador"
+   ],
+   [
+    "c",
+    "Alberta"
+   ],
+   [
+    "d",
+    "Nova Scotia"
+   ]
+  ],
+  "answer": "b",
+  "why": "Accident benefits are optional in Newfoundland and Labrador."
+ },
+ {
+  "id": 111,
+  "study": 12,
+  "type": "mcq",
+  "q": "In which provinces is basic compulsory automobile insurance provided by the government?",
+  "options": [
+   [
+    "a",
+    "Alberta, New Brunswick, and Newfoundland and Labrador"
+   ],
+   [
+    "b",
+    "Saskatchewan, Nova Scotia, and Quebec"
+   ],
+   [
+    "c",
+    "British Columbia, Saskatchewan, and Manitoba"
+   ],
+   [
+    "d",
+    "Manitoba, Ontario, and Prince Edward Island"
+   ]
+  ],
+  "answer": "c",
+  "why": "Basic compulsory auto insurance is government-provided in British Columbia, Saskatchewan, and Manitoba."
+ },
+ {
+  "id": 112,
+  "study": 12,
+  "type": "mcq",
+  "q": "What term means a method where a group of people form a network to pool their premiums to insure against a risk?",
+  "options": [
+   [
+    "a",
+    "Ridesharing"
+   ],
+   [
+    "b",
+    "Insuretech"
+   ],
+   [
+    "c",
+    "Social disruption"
+   ],
+   [
+    "d",
+    "P2P insurance"
+   ]
+  ],
+  "answer": "d",
+  "why": "P2P insurance pools members' premiums to insure against a risk."
+ },
+ {
+  "id": 113,
+  "study": 2,
+  "type": "scenario",
+  "scenario": "Carlos is driving northbound when Sarah sideswipes him merging without signalling. Fault Determination Rules assign Carlos 0% and Sarah 100%. Carlos has DCPD with a $500 deductible. Repairs are $4,200.",
+  "q": "How much does Carlos pay out of pocket under DCPD?",
+  "options": [
+   [
+    "a",
+    "$500 - the full deductible applies"
+   ],
+   [
+    "b",
+    "$250 - deductible split proportionally"
+   ],
+   [
+    "c",
+    "$0 - Carlos is not at fault, so no deductible applies"
+   ],
+   [
+    "d",
+    "$4,200 - DCPD does not cover this"
+   ]
+  ],
+  "answer": "c",
+  "why": "DCPD deductible applies only when the insured shares fault. 0% fault = $0; Carlos's insurer pays $4,200 and recovers from Sarah's insurer."
+ },
+ {
+  "id": 114,
+  "study": 5,
+  "type": "scenario",
+  "scenario": "Maya's 17-year-old son takes her car without permission while she sleeps, goes joyriding, and crashes into a fence. The car is totalled.",
+  "q": "Which coverage under Maya's OAP 1 covers this loss?",
+  "options": [
+   [
+    "a",
+    "Comprehensive - theft by any person is covered"
+   ],
+   [
+    "b",
+    "Specified Perils - theft is a named peril"
+   ],
+   [
+    "c",
+    "Collision - the car struck a fence"
+   ],
+   [
+    "d",
+    "All Perils - the only coverage including theft by a household member"
+   ]
+  ],
+  "answer": "d",
+  "why": "Theft by a household member is excluded from Comprehensive and Specified Perils; only All Perils responds (and it also covers the fence collision)."
+ },
+ {
+  "id": 115,
+  "study": 3,
+  "type": "scenario",
+  "scenario": "Daniel runs a red light and collides with another vehicle; he is cited. His passengers - his wife (a named insured) and two co-workers - are injured.",
+  "q": "Which statement correctly describes accident benefit entitlement?",
+  "options": [
+   [
+    "a",
+    "Daniel gets no AB because he caused the accident"
+   ],
+   [
+    "b",
+    "Daniel, his named-insured wife, and the co-workers (as occupants) all receive AB"
+   ],
+   [
+    "c",
+    "Only Daniel's wife gets AB"
+   ],
+   [
+    "d",
+    "The co-workers are excluded from all AB"
+   ]
+  ],
+  "answer": "b",
+  "why": "Accident benefits are no-fault: the at-fault driver still receives AB, the named-insured wife does, and the co-workers qualify as occupants of the insured vehicle."
+ },
+ {
+  "id": 116,
+  "study": 12,
+  "type": "scenario",
+  "scenario": "Rachel drives from Toronto to Montreal. In Quebec she is hit by an at-fault driver and her car is damaged. She carries collision, comprehensive, DCPD, and TPL on her Ontario OAP 1.",
+  "q": "How is Rachel's property damage claim handled?",
+  "options": [
+   [
+    "a",
+    "DCPD responds - her insurer pays directly"
+   ],
+   [
+    "b",
+    "Her collision coverage responds; her insurer subrogates against the at-fault Quebec driver"
+   ],
+   [
+    "c",
+    "Quebec's public system pays her property damage"
+   ],
+   [
+    "d",
+    "Comprehensive covers it because DCPD does not apply"
+   ]
+  ],
+  "answer": "b",
+  "why": "DCPD is Ontario-only. Outside Ontario, property damage from another's fault reverts to tort: Rachel claims under collision and her insurer subrogates. Quebec's public plan covers bodily injury, not property."
+ },
+ {
+  "id": 117,
+  "study": 10,
+  "type": "scenario",
+  "scenario": "Jennifer has $2,000,000 TPL and adds OPCF 44R. She is struck by a negligent driver carrying only Ontario's mandatory minimum TPL. Her injuries total $1,500,000 in damages.",
+  "q": "How much does OPCF 44R pay Jennifer?",
+  "options": [
+   [
+    "a",
+    "$0 - the at-fault driver has valid insurance"
+   ],
+   [
+    "b",
+    "$1,300,000 - the gap between the at-fault limit and her losses"
+   ],
+   [
+    "c",
+    "$1,500,000 - her insurer pays the full amount"
+   ],
+   [
+    "d",
+    "$2,000,000 - her full TPL limit triggers"
+   ]
+  ],
+  "answer": "b",
+  "why": "The at-fault driver has $200,000. OPCF 44R tops up to Jennifer's own limit: $1,500,000 - $200,000 = $1,300,000. Her insurer subrogates the $200,000."
+ },
+ {
+  "id": 118,
+  "study": 2,
+  "type": "mcq",
+  "q": "Effective January 2024, which endorsement lets an Ontario insured delete direct compensation–property damage (DCPD) coverage from the described automobile?",
+  "options": [
+   [
+    "a",
+    "OPCF 43"
+   ],
+   [
+    "b",
+    "OPCF 44R"
+   ],
+   [
+    "c",
+    "OPCF 49"
+   ],
+   [
+    "d",
+    "OPCF 27"
+   ]
+  ],
+  "answer": "c",
+  "why": "The OPCF 49 DCPD-deletion endorsement (effective Jan 2024) removes DCPD from the described auto and also effectively removes collision/upset coverage.",
+  "current": true
+ },
+ {
+  "id": 119,
+  "study": 2,
+  "type": "mcq",
+  "q": "An Ontario insured who elects to delete DCPD coverage gives up what in a not-at-fault collision?",
+  "options": [
+   [
+    "a",
+    "Only their deductible"
+   ],
+   [
+    "b",
+    "Compensation for damage to their own vehicle, its contents, and loss of use"
+   ],
+   [
+    "c",
+    "Their liability coverage"
+   ],
+   [
+    "d",
+    "Their accident benefits"
+   ]
+  ],
+  "answer": "b",
+  "why": "Deleting DCPD means that even when not at fault, the insured cannot claim for vehicle damage, contents, or loss of use; collision/upset is effectively removed too.",
+  "current": true
+ },
+ {
+  "id": 120,
+  "study": 2,
+  "type": "mcq",
+  "q": "What must an Ontario insured do to elect deletion of DCPD coverage for the described automobile?",
+  "options": [
+   [
+    "a",
+    "Nothing — it is automatic"
+   ],
+   [
+    "b",
+    "Provide written confirmation of the election to their insurer"
+   ],
+   [
+    "c",
+    "Obtain approval from FSRA"
+   ],
+   [
+    "d",
+    "Surrender their liability coverage"
+   ]
+  ],
+  "answer": "b",
+  "why": "The insured must give written confirmation of the election to delete DCPD to their insurer.",
+  "current": true
+ },
+ {
+  "id": 121,
+  "study": 2,
+  "type": "mcq",
+  "q": "After deleting DCPD mid-policy, how can an Ontario insured reinstate the coverage?",
+  "options": [
+   [
+    "a",
+    "Only at renewal"
+   ],
+   [
+    "b",
+    "At any time during the policy period by contacting the insurer and paying the adjusted premium"
+   ],
+   [
+    "c",
+    "It cannot be reinstated until the next policy year"
+   ],
+   [
+    "d",
+    "By filing a new application with FSRA"
+   ]
+  ],
+  "answer": "b",
+  "why": "DCPD can be reinstated at any time during the policy period by contacting the insurer (or agent/broker) and paying the adjusted premium for the remainder of the term.",
+  "current": true
+ },
+ {
+  "id": 122,
+  "study": 8,
+  "type": "mcq",
+  "q": "Ontario has updated how a termination notice may be delivered. Which is now permitted?",
+  "options": [
+   [
+    "a",
+    "Only registered mail"
+   ],
+   [
+    "b",
+    "Personal delivery or prepaid courier (with a delivery record), or electronic means if the insured consents"
+   ],
+   [
+    "c",
+    "Verbal notice by phone"
+   ],
+   [
+    "d",
+    "Posting on the insurer's website"
+   ]
+  ],
+  "answer": "b",
+  "why": "Ontario now allows termination notice by personal delivery or prepaid courier where there is a record of delivery, and by electronic means if the insured consents.",
+  "current": true
+ },
+ {
+  "id": 123,
+  "study": 11,
+  "type": "mcq",
+  "q": "Under the Ontario Insurance Act (s.439), the UDAP Rule provides that no person shall:",
+  "options": [
+   [
+    "a",
+    "Sell insurance without a car-year licence"
+   ],
+   [
+    "b",
+    "Engage in any unfair or deceptive act or practice"
+   ],
+   [
+    "c",
+    "Charge more than the filed rate"
+   ],
+   [
+    "d",
+    "Decline any applicant for any reason"
+   ]
+  ],
+  "answer": "b",
+  "why": "Section 439 states no person shall engage in any unfair or deceptive act or practice, as defined in the UDAP Rule; s.440 lets FSRA's CEO order them to stop.",
+  "current": true
+ },
+ {
+  "id": 124,
+  "study": 11,
+  "type": "mcq",
+  "q": "FSRA's chief executive officer now holds the powers and duties previously vested in which office?",
+  "options": [
+   [
+    "a",
+    "The Insurance Bureau of Canada"
+   ],
+   [
+    "b",
+    "The superintendent of insurance for Ontario"
+   ],
+   [
+    "c",
+    "OSFI"
+   ],
+   [
+    "d",
+    "The Financial Services Tribunal"
+   ]
+  ],
+  "answer": "b",
+  "why": "The powers and duties that previously fell under Ontario's superintendent of insurance were vested in the CEO of FSRA.",
+  "current": true
+ },
+ {
+  "id": 125,
+  "study": 11,
+  "type": "mcq",
+  "q": "Ontario's 'take-all-comers' rule (Insurance Act s.237) prohibits insurers from doing what on prohibited grounds?",
+  "options": [
+   [
+    "a",
+    "Charging higher premiums to high-risk drivers"
+   ],
+   [
+    "b",
+    "Declining to issue, terminating, or refusing to renew an auto policy"
+   ],
+   [
+    "c",
+    "Offering optional endorsements"
+   ],
+   [
+    "d",
+    "Using usage-based insurance"
+   ]
+  ],
+  "answer": "b",
+  "why": "Section 237 prohibits declining to issue, terminating, or refusing to renew an auto policy/endorsement on prohibited grounds. High-risk drivers can still be charged more.",
+  "current": true
+ },
+ {
+  "id": 126,
+  "study": 12,
+  "type": "mcq",
+  "q": "Which provinces have moved to direct-compensation systems, and when?",
+  "options": [
+   [
+    "a",
+    "Quebec 2018, Ontario 2019, Alberta 2020"
+   ],
+   [
+    "b",
+    "Newfoundland and Labrador 2020, British Columbia 2021, Alberta 2022"
+   ],
+   [
+    "c",
+    "Saskatchewan 2020, Manitoba 2021, BC 2022"
+   ],
+   [
+    "d",
+    "Nova Scotia 2019, New Brunswick 2020, PEI 2021"
+   ]
+  ],
+  "answer": "b",
+  "why": "Newfoundland and Labrador moved to DCPD in 2020, British Columbia in 2021, and Alberta in 2022.",
+  "current": true
+ },
+ {
+  "id": 127,
+  "study": 12,
+  "type": "mcq",
+  "q": "Manitoba recently legislated a new minimum third-party liability limit of what amount?",
+  "options": [
+   [
+    "a",
+    "$200,000"
+   ],
+   [
+    "b",
+    "$300,000"
+   ],
+   [
+    "c",
+    "$500,000"
+   ],
+   [
+    "d",
+    "$1,000,000"
+   ]
+  ],
+  "answer": "c",
+  "why": "Manitoba legislated a new $500,000 minimum third-party liability limit.",
+  "current": true
+ },
+ {
+  "id": 128,
+  "study": 2,
+  "type": "mcq",
+  "q": "Under a DCPD system, the insurer's right of subrogation is generally:",
+  "options": [
+   [
+    "a",
+    "Unlimited"
+   ],
+   [
+    "b",
+    "Removed or limited by legislation, except as the regulations permit"
+   ],
+   [
+    "c",
+    "Available only against uninsured drivers"
+   ],
+   [
+    "d",
+    "Transferred to the at-fault driver"
+   ]
+  ],
+  "answer": "b",
+  "why": "In DCPD provinces, legislation removes or limits subrogation against other DCPD signatory insurers, except as the regulations permit (as in Alberta and Ontario).",
+  "current": true
+ },
+ {
+  "id": 129,
+  "study": 12,
+  "type": "mcq",
+  "q": "Fault determination rules are NOT used in which province, where coverage is instead provided by a sole public insurer?",
+  "options": [
+   [
+    "a",
+    "Ontario"
+   ],
+   [
+    "b",
+    "Nova Scotia"
+   ],
+   [
+    "c",
+    "British Columbia"
+   ],
+   [
+    "d",
+    "New Brunswick"
+   ]
+  ],
+  "answer": "c",
+  "why": "British Columbia uses basic vehicle damage coverage (BVDC) with ICBC as sole provider determining fault; the fault determination rules are not used there.",
+  "current": true
+ },
+ {
+  "id": 130,
+  "study": 2,
+  "type": "mcq",
+  "q": "After recent changes, Ontario lawsuits for non-economic loss are allowed only against 'protected persons,' which are:",
+  "options": [
+   [
+    "a",
+    "Any driver in the province"
+   ],
+   [
+    "b",
+    "Vehicle owners, vehicle occupants, and persons at the accident scene"
+   ],
+   [
+    "c",
+    "Only the at-fault insurer"
+   ],
+   [
+    "d",
+    "Pedestrians and cyclists only"
+   ]
+  ],
+  "answer": "b",
+  "why": "Tort actions for health-care expenses, future care, or non-economic damages are limited to protected persons — vehicle owners, occupants, and persons at the accident scene — where the threshold is met.",
+  "current": true
+ },
+ {
+  "id": 131,
+  "study": 9,
+  "type": "mcq",
+  "q": "In Ontario, a ridesharing endorsement for personal vehicles used with a TNC was first launched by a major insurer in what year?",
+  "options": [
+   [
+    "a",
+    "2010"
+   ],
+   [
+    "b",
+    "2013"
+   ],
+   [
+    "c",
+    "2016"
+   ],
+   [
+    "d",
+    "2020"
+   ]
+  ],
+  "answer": "c",
+  "why": "In 2016 a major Canadian insurer launched a ridesharing endorsement in Ontario; others followed.",
+  "current": true
+ },
+ {
+  "id": 132,
+  "study": 3,
+  "type": "mcq",
+  "q": "What is the standard maximum income replacement benefit (IRB) per week?",
+  "options": [
+   [
+    "a",
+    "$185"
+   ],
+   [
+    "b",
+    "$320"
+   ],
+   [
+    "c",
+    "$400"
+   ],
+   [
+    "d",
+    "$600"
+   ]
+  ],
+  "answer": "c",
+  "why": "Standard IRB is 70% of gross pre-accident weekly income to a maximum of $400/week (first 104 weeks). $185 is the non-earner benefit."
+ },
+ {
+  "id": 133,
+  "study": 3,
+  "type": "mcq",
+  "q": "What is the standard weekly non-earner benefit (payable after the four-week waiting period)?",
+  "options": [
+   [
+    "a",
+    "$185"
+   ],
+   [
+    "b",
+    "$250"
+   ],
+   [
+    "c",
+    "$400"
+   ],
+   [
+    "d",
+    "$500"
+   ]
+  ],
+  "answer": "a",
+  "why": "The non-earner benefit is $185/week after a four-week waiting period. $400 is the IRB maximum — a common swap trap."
+ },
+ {
+  "id": 134,
+  "study": 3,
+  "type": "mcq",
+  "q": "What death benefit is payable to the surviving spouse of an insured person killed in an accident (standard coverage)?",
+  "options": [
+   [
+    "a",
+    "$10,000"
+   ],
+   [
+    "b",
+    "$25,000"
+   ],
+   [
+    "c",
+    "$50,000"
+   ],
+   [
+    "d",
+    "$65,000"
+   ]
+  ],
+  "answer": "b",
+  "why": "A $25,000 death benefit is payable to the surviving spouse (divided among dependants if there is no spouse), unless the optional benefit was purchased."
+ },
+ {
+  "id": 135,
+  "study": 3,
+  "type": "mcq",
+  "q": "What is the standard maximum funeral benefit?",
+  "options": [
+   [
+    "a",
+    "$3,000"
+   ],
+   [
+    "b",
+    "$6,000"
+   ],
+   [
+    "c",
+    "$8,000"
+   ],
+   [
+    "d",
+    "$10,000"
+   ]
+  ],
+  "answer": "b",
+  "why": "The standard maximum funeral benefit is $6,000, which can be increased to $8,000 if the optional benefit is purchased."
+ },
+ {
+  "id": 136,
+  "study": 3,
+  "type": "mcq",
+  "q": "What is the standard maximum combined medical, rehabilitation, and attendant care benefit for non-catastrophic injuries?",
+  "options": [
+   [
+    "a",
+    "$3,500"
+   ],
+   [
+    "b",
+    "$65,000"
+   ],
+   [
+    "c",
+    "$200,000"
+   ],
+   [
+    "d",
+    "$1,000,000"
+   ]
+  ],
+  "answer": "b",
+  "why": "The standard non-catastrophic combined limit is $65,000. $1,000,000 applies to catastrophic injuries."
+ },
+ {
+  "id": 137,
+  "study": 3,
+  "type": "mcq",
+  "q": "What is the standard maximum combined medical/rehabilitation/attendant care benefit for catastrophic injuries?",
+  "options": [
+   [
+    "a",
+    "$65,000"
+   ],
+   [
+    "b",
+    "$200,000"
+   ],
+   [
+    "c",
+    "$1,000,000"
+   ],
+   [
+    "d",
+    "$2,000,000"
+   ]
+  ],
+  "answer": "c",
+  "why": "Catastrophic injuries carry a $1,000,000 standard combined limit (optional coverage can raise the total to $2,000,000)."
+ },
+ {
+  "id": 138,
+  "study": 3,
+  "type": "mcq",
+  "q": "Which impairment is included in the SABS definition of catastrophic impairment?",
+  "options": [
+   [
+    "a",
+    "A single sprain or strain"
+   ],
+   [
+    "b",
+    "Whiplash-associated disorder"
+   ],
+   [
+    "c",
+    "Paraplegia or tetraplegia"
+   ],
+   [
+    "d",
+    "A minor concussion with full recovery"
+   ]
+  ],
+  "answer": "c",
+  "why": "Catastrophic impairment includes paraplegia/tetraplegia, total loss of vision in both eyes, loss of use of an arm or leg, and severe brain impairment. Sprains/whiplash fall under the Minor Injury Guideline."
+ },
+ {
+  "id": 139,
+  "study": 3,
+  "type": "mcq",
+  "q": "Insurer assessment costs under the medical/rehabilitation/attendant care benefit are limited to what amount per assessment?",
+  "options": [
+   [
+    "a",
+    "$1,000"
+   ],
+   [
+    "b",
+    "$2,000"
+   ],
+   [
+    "c",
+    "$3,500"
+   ],
+   [
+    "d",
+    "$5,000"
+   ]
+  ],
+  "answer": "b",
+  "why": "Insurer assessment costs are limited to $2,000 per assessment, and are included within the medical/rehab/attendant care limit."
+ },
+ {
+  "id": 140,
+  "study": 3,
+  "type": "mcq",
+  "q": "What is the purpose of the Minor Injury Guideline (MIG)?",
+  "options": [
+   [
+    "a",
+    "To set the maximum liability limit"
+   ],
+   [
+    "b",
+    "To promptly place minor-injury claimants (sprain, strain, whiplash) into a treatment plan without prolonged assessments"
+   ],
+   [
+    "c",
+    "To define catastrophic impairment"
+   ],
+   [
+    "d",
+    "To calculate income replacement benefits"
+   ]
+  ],
+  "answer": "b",
+  "why": "The MIG provides a framework to efficiently treat predefined minor injuries (sprain, strain, whiplash-associated disorder) without expensive, prolonged assessments."
+ },
+ {
+  "id": 141,
+  "study": 5,
+  "type": "mcq",
+  "q": "Which loss is NOT covered under specified perils coverage?",
+  "options": [
+   [
+    "a",
+    "Fire"
+   ],
+   [
+    "b",
+    "Hail"
+   ],
+   [
+    "c",
+    "Vandalism"
+   ],
+   [
+    "d",
+    "Theft by a stranger"
+   ]
+  ],
+  "answer": "c",
+  "why": "Specified perils does not include vandalism, glass breakage, or impact with an animal — those require Comprehensive. Fire, hail, and theft are specified perils."
+ },
+ {
+  "id": 142,
+  "study": 10,
+  "type": "mcq",
+  "q": "Which OPCF endorsement removes the depreciation deduction on a new-vehicle total loss, paying replacement cost?",
+  "options": [
+   [
+    "a",
+    "OPCF 16"
+   ],
+   [
+    "b",
+    "OPCF 27"
+   ],
+   [
+    "c",
+    "OPCF 35"
+   ],
+   [
+    "d",
+    "OPCF 43"
+   ]
+  ],
+  "answer": "d",
+  "why": "OPCF 43 ('Removing the Depreciation Deduction') pays replacement value rather than depreciated actual cash value on an eligible new-vehicle total loss."
+ },
+ {
+  "id": 143,
+  "study": 2,
+  "type": "mcq",
+  "q": "How does the DCPD deductible apply when the insured is partly at fault?",
+  "options": [
+   [
+    "a",
+    "It never applies under DCPD"
+   ],
+   [
+    "b",
+    "It applies in full regardless of fault"
+   ],
+   [
+    "c",
+    "It applies in proportion to the insured's degree of fault"
+   ],
+   [
+    "d",
+    "It doubles for each percentage of fault"
+   ]
+  ],
+  "answer": "c",
+  "why": "The DCPD deductible applies in proportion to the insured's degree of fault — e.g., 50% at fault on a $500 deductible = $250; 0% at fault = $0."
+ }
+];
+
+/* ---------- config ---------- */
+var SEC_PER_Q = 72;            // 1.2 min/question = real exam pace
+var EXAM_DATE = new Date(2026, 6, 11); // July 11, 2026
+var TRAPS = [
+  ["K","Knowledge","Didn't know it"],
+  ["M","Misread","Careless slip"],
+  ["T","Time","Ran out / lookup"],
+  ["G","Guess","Guessed / changed"]
+];
+
+/* ---------- storage (safe) ---------- */
+function load(k,d){ try{ var v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } }
+function save(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+
+/* ---------- helpers ---------- */
+function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;} return a; }
+function fmt(s){ s=Math.max(0,s|0); return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); }
+function daysToExam(){ return Math.max(0, Math.ceil((EXAM_DATE - new Date())/86400000)); }
+function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
+function letter(i){ return String.fromCharCode(65+i); }
+function el(id){ return document.getElementById(id); }
+
+/* ---------- state ---------- */
+var S = { screen:"home", mode:"study", filter:"all", shuffleOn:true,
+          deck:[], idx:0, answers:{}, traps:{}, secsLeft:0, elapsed:0, tick:null };
+
+function deckBase(f){
+  return QUESTIONS.filter(function(q){
+    return f==="must"?STUDY[q.study].must : f==="scenario"?q.type==="scenario" : f==="current"?q.current===true : true;
+  });
+}
+function buildDeck(){
+  var base = deckBase(S.filter).map(function(q){
+    var opts = q.options.map(function(o){ return {text:o[1], correct:o[0]===q.answer}; });
+    if(S.shuffleOn) opts = shuffle(opts);
+    return { id:q.id, study:q.study, type:q.type, scenario:q.scenario, q:q.q, why:q.why, opts:opts };
+  });
+  return S.shuffleOn ? shuffle(base) : base;
+}
+
+function start(mode,filter){
+  S.mode=mode; S.filter=filter; S.deck=buildDeck(); S.idx=0; S.answers={}; S.traps={};
+  S.elapsed=0; S.secsLeft=S.deck.length*SEC_PER_Q; S.screen="quiz";
+  clearInterval(S.tick);
+  if(mode==="exam"){
+    S.tick=setInterval(function(){
+      S.secsLeft--; S.elapsed++;
+      if(S.secsLeft<=0){ finish(); return; }
+      var t=el("timer"); if(t){ t.textContent="⏱ "+fmt(S.secsLeft); t.className="timer"+(S.secsLeft<=120?" low":""); }
+    },1000);
+  }
+  render();
+}
+function finish(){ clearInterval(S.tick); S.screen="results"; logAttempt(); render(); }
+
+/* ---------- persistence on finish ---------- */
+function logAttempt(){
+  var total=S.deck.length, correct=0, byStudy={};
+  S.deck.forEach(function(d){
+    var a=S.answers[d.id]; var ok = a!=null && d.opts[a].correct; if(ok) correct++;
+    var sm=byStudy[d.study]||{seen:0,missed:0}; sm.seen++; if(a!=null && !ok) sm.missed++; byStudy[d.study]=sm;
+  });
+  var pct=Math.round(correct/total*100);
+  var hist=load("c14_history",[]);
+  hist.unshift({date:new Date().toISOString(), mode:S.mode, filter:S.filter, total:total, correct:correct, pct:pct, elapsed:S.elapsed});
+  save("c14_history", hist.slice(0,30));
+  // cumulative weak-study tracker
+  var cum=load("c14_studyMiss",{});
+  Object.keys(byStudy).forEach(function(s){
+    var c=cum[s]||{seen:0,missed:0}; c.seen+=byStudy[s].seen; c.missed+=byStudy[s].missed; cum[s]=c;
+  });
+  save("c14_studyMiss",cum);
+}
+function logTrap(qid,tag){
+  S.traps[qid]=tag;
+  var cum=load("c14_trapTally",{K:0,M:0,T:0,G:0}); 
+  // recompute this attempt's tally fresh each time to avoid double count is complex; store per-attempt on finish instead.
+  render();
+}
+
+/* ---------- rendering ---------- */
+function render(){
+  if(S.screen==="home") return renderHome();
+  if(S.screen==="quiz") return renderQuiz();
+  if(S.screen==="results") return renderResults();
+}
+
+function renderHome(){
+  var hist=load("c14_history",[]);
+  var cum=load("c14_studyMiss",{});
+  var best = hist.reduce(function(m,h){return Math.max(m,h.pct);},0);
+  // weakest studies (seen>=3, by miss rate)
+  var weak=Object.keys(cum).filter(function(s){return cum[s].seen>=3;})
+            .map(function(s){return {s:s,r:cum[s].missed/cum[s].seen};})
+            .sort(function(a,b){return b.r-a.r;}).slice(0,3)
+            .filter(function(w){return w.r>0;});
+  var d=daysToExam();
+  var histHtml = hist.length? hist.slice(0,4).map(function(h){
+      var dt=new Date(h.date); var ds=(dt.getMonth()+1)+"/"+dt.getDate();
+      return '<div class="between" style="padding:6px 0;border-top:1px solid var(--line)">'+
+        '<span class="hint">'+ds+' · '+(h.mode==="exam"?"Exam":"Study")+' · '+
+        ({all:QUESTIONS.length+"",must:"Must-Know",current:"Current",scenario:"Scenarios"}[h.filter])+'</span>'+
+        '<b style="color:'+(h.pct>=80?"var(--emerald)":"var(--amber)")+'">'+h.pct+'%</b></div>';
+    }).join("") : '<div class="hint">No attempts yet — your scores will show here.</div>';
+  var weakHtml = weak.length? '<div class="hint" style="margin-top:10px">Focus next: '+
+      weak.map(function(w){return '<b>Study '+w.s+'</b> ('+Math.round(w.r*100)+'% missed)';}).join(" · ")+'</div>' : '';
+
+  el("app").innerHTML =
+  '<div class="between" style="margin-bottom:14px">'+
+    '<div><h1>C14 Ontario Auto — Exam Trainer</h1>'+
+    '<div class="sub">Built for Joseph · '+QUESTIONS.length+' verified questions</div></div>'+
+    '<div style="text-align:right"><div class="countbig" style="color:var(--indigo)">'+d+'</div>'+
+    '<div class="tiny">days to Jul 11</div></div>'+
+  '</div>'+
+
+  '<div class="card" style="background:#0f172a;color:#e2e8f0;border-color:#0f172a">'+
+    '<p style="margin:0 0 8px;font-size:13.5px;line-height:1.6">Hey Joseph — this is a self-contained trainer for the C14 auto exam. '+
+    'Every answer is verified against the textbook. Two ways to use it:</p>'+
+    '<p class="plan" style="color:#cbd5e1;margin:0">'+
+    '<b style="color:#fff">Study mode</b> — instant feedback + the "why" on each question. Tag <i>why</i> you missed one (K/M/T/G) so the misses get fixed, not just counted.<br>'+
+    '<b style="color:#fff">Exam mode</b> — timed at real pace (50 Q in 60 min), no feedback till you submit. Use this for full dress rehearsals.</p>'+
+  '</div>'+
+
+  '<div class="card">'+
+    '<p class="label">16-day plan</p>'+
+    '<div class="plan">'+
+    '<b>Now–Jun 29:</b> Must-Know filter (Studies 2·3·5·9 = 43% of marks), Study mode.<br>'+
+    '<b>Jun 30–Jul 4:</b> the full bank, Study mode — sweep every study + the Sept 2024 addendum.<br>'+
+    '<b>Jul 5–8:</b> One full <b>timed Exam</b> per day; review only the misses.<br>'+
+    '<b>Jul 9–10:</b> Re-run your weak studies + the trap list. Confirm proctoring tech.<br>'+
+    '<b>Target: ~80%</b> — a real buffer, not the bare pass.</div>'+
+  '</div>'+
+
+  '<div class="card">'+
+    '<p class="label">Choose a session</p>'+
+    '<div class="row" style="margin-bottom:10px">'+
+      '<button class="seg '+(S.mode==="study"?"on-indigo":"")+'" onclick="setMode(\'study\')">📖 Study · feedback</button>'+
+      '<button class="seg '+(S.mode==="exam"?"on-slate":"")+'" onclick="setMode(\'exam\')">⏱ Exam · timed</button>'+
+    '</div>'+
+    '<div class="wrap" style="margin-bottom:14px">'+
+      ['all','must','current','scenario'].map(function(f){
+        var lbl={all:"All "+QUESTIONS.length,must:"Must-Know",current:"Current (Sept 2024)",scenario:"Scenarios"}[f];
+        return '<button class="chip '+(S.filter===f?"on":"")+'" onclick="setFilter(\''+f+'\')">'+lbl+'</button>';
+      }).join("")+
+    '</div>'+
+    '<label class="row" style="margin-bottom:14px;font-size:13px;color:var(--muted)">'+
+      '<input type="checkbox" '+(S.shuffleOn?"checked":"")+' onchange="S.shuffleOn=this.checked" style="width:16px;height:16px"> '+
+      'Shuffle questions &amp; answer order (recommended)</label>'+
+    '<button class="btn btn-dark block" onclick="start(S.mode,S.filter)">Start '+
+      (S.mode==="exam"?("timed "+ (deckBase(S.filter).length) +"-Q exam"):"session")+' →</button>'+
+  '</div>'+
+
+  '<div class="card">'+
+    '<div class="between"><p class="label" style="margin:0">Your progress'+(best?(' · best '+best+'%'):'')+'</p>'+
+      (hist.length?'<button class="tiny" style="color:var(--rose)" onclick="resetData()">reset</button>':'')+'</div>'+
+    '<div style="margin-top:8px">'+histHtml+'</div>'+ weakHtml +
+  '</div>'+
+
+  '<p class="tiny" style="text-align:center;margin-top:18px">Saves locally on this device. Source: IIC C14 ON (2023 ed.) + Sept 2024 addendum.</p>';
+}
+
+function setMode(m){ S.mode=m; renderHome(); }
+function setFilter(f){ S.filter=f; renderHome(); }
+function resetData(){ try{localStorage.removeItem("c14_history");localStorage.removeItem("c14_studyMiss");localStorage.removeItem("c14_trapTally");}catch(e){} renderHome(); }
+
+function renderQuiz(){
+  var q=S.deck[S.idx]; var st=STUDY[q.study];
+  var chosen=S.answers[q.id];
+  var reveal = S.mode==="study" && chosen!=null;
+  var answered=S.deck.filter(function(d){return S.answers[d.id]!=null;}).length;
+  var correct=S.deck.filter(function(d){var a=S.answers[d.id];return a!=null&&d.opts[a].correct;}).length;
+
+  var grid = S.mode==="exam" ? '<div class="grid">'+S.deck.map(function(d,i){
+      var cls="gq"+(S.answers[d.id]!=null?" ans":"")+(i===S.idx?" cur":"");
+      return '<button class="'+cls+'" onclick="goto('+i+')">'+(i+1)+'</button>';
+    }).join("")+'</div>' : '';
+
+  var opts = q.opts.map(function(o,i){
+    var cls="opt";
+    if(reveal){ if(o.correct) cls+=" correct"; else if(i===chosen) cls+=" wrong"; else cls+=" dim"; }
+    else if(i===chosen) cls+=" sel";
+    var mk = reveal ? (o.correct?'<span class="mk" style="color:var(--emerald)">✓</span>':(i===chosen?'<span class="mk" style="color:var(--rose)">✗</span>':'')) : '';
+    return '<button class="'+cls+'" '+(reveal?"disabled":"")+' onclick="pick('+i+')">'+
+      '<span class="lab">'+letter(i)+'</span><span style="flex:1">'+esc(o.text)+'</span>'+mk+'</button>';
+  }).join("");
+
+  var wrongInStudy = reveal && !q.opts[chosen].correct;
+  var trap = wrongInStudy ? '<div class="trap"><div class="h">Why did you miss it? (logs your pattern)</div><div class="trapbtns">'+
+      TRAPS.map(function(t){ return '<button class="tb '+(S.traps[q.id]===t[0]?"on":"")+'" onclick="logTrap('+q.id+',\''+t[0]+'\')">'+t[1]+'<br><span class="tiny" style="font-weight:500">'+t[2]+'</span></button>'; }).join("")+'</div></div>' : '';
+
+  el("app").innerHTML =
+  '<div class="between" style="margin-bottom:10px">'+
+    '<div><div class="row"><button class="tiny" style="color:var(--muted)" onclick="home()">← Home</button></div>'+
+    '<h1 style="margin-top:4px;font-size:17px">'+(S.mode==="exam"?"Exam Mode":"Study Mode")+'</h1></div>'+
+    (S.mode==="exam"?'<span id="timer" class="timer'+(S.secsLeft<=120?" low":"")+'">⏱ '+fmt(S.secsLeft)+'</span>':'')+
+  '</div>'+
+  grid+
+  '<div class="between tiny" style="margin-bottom:2px"><span>Question '+(S.idx+1)+' of '+S.deck.length+'</span>'+
+    '<span>'+(S.mode==="study"?("Score "+correct+"/"+answered):("Answered "+answered+"/"+S.deck.length))+'</span></div>'+
+  '<div class="bar"><i style="width:'+((S.idx+1)/S.deck.length*100)+'%"></i></div>'+
+
+  '<div class="card">'+
+    '<div class="wrap" style="margin-bottom:12px">'+
+      '<span class="pill slate">Study '+q.study+' · '+st.weight+'%</span>'+
+      (st.must?'<span class="pill indigo">★ Must-know</span>':'')+
+      (q.type==="scenario"?'<span class="pill purple">Scenario</span>':'')+
+    '</div>'+
+    (q.scenario?'<div class="scn">'+esc(q.scenario)+'</div>':'')+
+    '<p class="qtext">'+esc(q.q)+'</p>'+
+    opts+
+    (reveal?'<div class="why"><div class="h">Why</div><p>'+esc(q.why)+'</p></div>':'')+
+    trap+
+  '</div>'+
+
+  '<div class="navrow">'+
+    '<button class="btn btn-ghost" '+(S.idx===0?"disabled style=opacity:.4":"")+' onclick="prev()">← Prev</button>'+
+    '<div class="row">'+
+      (S.mode==="exam"?'<button class="btn btn-emerald" onclick="finish()">Submit</button>':'')+
+      (S.idx<S.deck.length-1?'<button class="btn btn-dark" onclick="next()">Next →</button>':
+        (S.mode==="study"?'<button class="btn btn-emerald" onclick="finish()">See results 🏆</button>':''))+
+    '</div>'+
+  '</div>';
+}
+
+function pick(i){ if(S.answers[S.deck[S.idx].id]!=null && S.mode==="study") return; S.answers[S.deck[S.idx].id]=i; render(); }
+function next(){ if(S.idx<S.deck.length-1){S.idx++;render();} }
+function prev(){ if(S.idx>0){S.idx--;render();} }
+function goto(i){ S.idx=i; render(); }
+function home(){ clearInterval(S.tick); S.screen="home"; render(); }
+
+function renderResults(){
+  var total=S.deck.length, correct=0, byStudy={};
+  S.deck.forEach(function(d){
+    var a=S.answers[d.id]; var ok=a!=null&&d.opts[a].correct; if(ok)correct++;
+    var sm=byStudy[d.study]||{t:0,r:0}; sm.t++; if(ok)sm.r++; byStudy[d.study]=sm;
+  });
+  var pct=Math.round(correct/total*100); var pass=pct>=80;
+  var blank=S.deck.filter(function(d){return S.answers[d.id]==null;}).length;
+  var missed=S.deck.filter(function(d){var a=S.answers[d.id];return a!=null && !d.opts[a].correct;});
+
+  var sgrid=Object.keys(byStudy).sort(function(a,b){return a-b;}).map(function(s){
+    var v=byStudy[s]; var ok=v.r===v.t;
+    return '<div class="scell"><div><div class="n">Study '+s+' · '+STUDY[s].weight+'%'+(STUDY[s].must?" ★":"")+'</div>'+
+      '<div class="t">'+STUDY[s].name+'</div></div>'+
+      '<div class="v" style="color:'+(ok?"var(--emerald)":"var(--amber)")+'">'+v.r+'/'+v.t+'</div></div>';
+  }).join("");
+
+  var missHtml=missed.map(function(d){
+    var corr=d.opts.find(function(o){return o.correct;}).text;
+    var chosen=d.opts[S.answers[d.id]].text;
+    var trapRow='<div class="trapbtns" style="margin-top:10px">'+TRAPS.map(function(t){
+        return '<button class="tb '+(S.traps[d.id]===t[0]?"on":"")+'" onclick="tagResult('+d.id+',\''+t[0]+'\')">'+t[1]+'</button>';
+      }).join("")+'</div>';
+    return '<div class="miss"><div class="n tiny" style="margin-bottom:5px">Q'+d.id+' · Study '+d.study+' — '+STUDY[d.study].name+'</div>'+
+      '<div style="font-size:13.5px;font-weight:600;margin-bottom:7px">'+esc(d.q)+'</div>'+
+      '<div style="font-size:13px;color:var(--rose);margin-bottom:3px">Your answer: '+esc(chosen)+'</div>'+
+      '<div style="font-size:13px;color:var(--emerald);font-weight:600;margin-bottom:6px">✓ '+esc(corr)+'</div>'+
+      '<div class="hint">'+esc(d.why)+'</div>'+ trapRow +'</div>';
+  }).join("");
+
+  // trap summary for this attempt
+  var tally={K:0,M:0,T:0,G:0}; Object.keys(S.traps).forEach(function(q){tally[S.traps[q]]++;});
+  var tagged=tally.K+tally.M+tally.T+tally.G;
+  var trapSummary = tagged? '<div class="card"><p class="label">Your miss pattern this run</p><div class="plan">'+
+      TRAPS.filter(function(t){return tally[t[0]]>0;}).map(function(t){return '<b>'+tally[t[0]]+'</b> '+t[1]+' ('+t[2].toLowerCase()+')';}).join(" · ")+
+      '<div class="hint" style="margin-top:8px">'+
+      (tally.M+tally.G>tally.K? 'Most misses are slips/guesses, not knowledge gaps — slow down and trust your first read. That\'s the pacing fix.' :
+       tally.K>0? 'Mostly knowledge gaps — re-read those studies before the next run.' : 'Keep logging; the pattern guides what to drill.')+
+      '</div></div></div>' : '';
+
+  el("app").innerHTML =
+  '<div class="hero '+(pass?"pass":"fail")+'">'+
+    '<h2>'+pct+'% — '+correct+'/'+total+'</h2>'+
+    '<p>'+(pass?"At/above the ~80% target. That\'s a real pass buffer.":"Below the 80% target — drill the traps below, then re-run.")+
+    (S.mode==="exam"?('<br>⏱ Time used '+fmt(S.elapsed)+' / '+fmt(total*SEC_PER_Q)+(blank?(' · '+blank+' left blank'):'')):'')+'</p>'+
+  '</div>'+
+  '<p class="label">By study</p><div class="sgrid">'+sgrid+'</div>'+
+  trapSummary+
+  (missed.length?('<p class="label">⚠ Review these — tag why you missed each</p>'+missHtml):'<div class="card"><b style="color:var(--emerald)">Clean sweep. No misses.</b></div>')+
+  '<div class="row" style="margin-top:6px">'+
+    '<button class="btn btn-ghost" style="flex:1" onclick="home()">Home</button>'+
+    '<button class="btn btn-dark" style="flex:1" onclick="start(S.mode,S.filter)">Restart</button>'+
+  '</div>';
+}
+function tagResult(qid,tag){ S.traps[qid]=tag; renderResults(); }
+
+render();
+</script>
+</body>
+</html>
