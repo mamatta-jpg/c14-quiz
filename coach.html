@@ -106,7 +106,7 @@ function render(all){
      '<br>'+((tr.M+tr.G)>tr.K?'Mostly slips and guesses: coach pacing and careful reading, not more content.':'Mostly knowledge gaps: send him back to the weakest studies above.')+'</p></div>':'')+
   '<div class="card"><p class="label">Sessions</p><table><tr><th>When</th><th>Mode</th><th>Set</th><th>Score</th></tr>'+
     scored.slice().reverse().slice(0,20).map(function(r){ var d=new Date(r.date);
-      return '<tr><td>'+d.toLocaleDateString()+' '+d.toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"})+'</td><td>'+(r.mode==="exam"?"Timed":"Study")+'</td><td>'+esc(r.filter||"")+'</td>'+
+      return '<tr><td>'+d.toLocaleDateString()+' '+d.toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"})+'</td><td>'+(r.mode==="exam"?"Timed":"Study")+'</td><td>'+esc(({weak:"Weak Spots",all:"All",must:"Must-Know",current:"Current",scenario:"Scenarios"})[r.filter]||r.filter||"")+'</td>'+
         '<td style="color:'+color(r.pct)+';font-weight:700">'+r.score+'/'+r.total+' · '+r.pct+'%</td></tr>'; }).join("")+
   '</table></div>'+rulesNote();
 }
