@@ -3905,7 +3905,7 @@ const QUESTIONS = [
 
 /* ---------- config ---------- */
 var SEC_PER_Q = 72;            // 1.2 min/question = real exam pace
-var EXAM_DATE = new Date(2026, 6, 11); // July 11, 2026
+var EXAM_DATE = new Date(2026, 11, 11); // Dec 11, 2026
 var TRAPS = [
   ["K","Knowledge","Didn't know it"],
   ["M","Misread","Careless slip"],
@@ -3926,10 +3926,80 @@ function letter(i){ return String.fromCharCode(65+i); }
 function el(id){ return document.getElementById(id); }
 
 /* ---------- state ---------- */
+/* ---------- results upload (Firebase) ---------- */
+var FS_URL="https://firestore.googleapis.com/v1/projects/plasma-yeti-466509-q6/databases/(default)/documents/examResults?key=AIzaSyBIlryMuD1oKvwMtUK9WKnpRcrg14c-Tyw";
+function fsVal(v){
+  if(v===null||v===undefined) return {nullValue:null};
+  if(typeof v==="number") return Number.isInteger(v)?{integerValue:String(v)}:{doubleValue:v};
+  if(typeof v==="boolean") return {booleanValue:v};
+  if(typeof v==="string") return {stringValue:v};
+  if(Array.isArray(v)) return {arrayValue:{values:v.map(fsVal)}};
+  var f={}; Object.keys(v).forEach(function(k){ f[k]=fsVal(v[k]); }); return {mapValue:{fields:f}};
+}
+var syncBusy=false;
+function queueResult(entry){ var q=load("c14_syncQueue",[]); q.push(entry); save("c14_syncQueue",q.slice(-60)); flushSync(); }
+function flushSync(){
+  if(syncBusy||typeof fetch!=="function") return;
+  var q=load("c14_syncQueue",[]); if(!q.length) return;
+  var e=q[0]; var body={fields:fsVal(e).mapValue.fields}; body.fields.timestamp={timestampValue:e.date};
+  syncBusy=true;
+  fetch(FS_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)})
+    .then(function(r){ syncBusy=false; if(r.ok){ var q2=load("c14_syncQueue",[]); q2.shift(); save("c14_syncQueue",q2); flushSync(); } })
+    .catch(function(){ syncBusy=false; });
+}
+function backfillOnce(){
+  if(load("c14_backfilled",false)) return;
+  load("c14_history",[]).slice().reverse().forEach(function(h){
+    queueResult({userId:"joseph",source:"trainer-history",date:h.date,mode:h.mode,filter:h.filter,
+      score:h.correct,total:h.total,pct:h.pct,elapsedSec:h.elapsed||0});
+  });
+  save("c14_backfilled",true);
+}
+
+/* ---------- per-question history (drives Weak Spots) ---------- */
+function recordAnswer(qid,ok){
+  var qs=load("c14_qstats",{}); var s=qs[qid]||{seen:0,wrong:0,streak:0};
+  s.seen++; if(ok){ s.streak++; } else { s.wrong++; s.streak=0; }
+  qs[qid]=s; save("c14_qstats",qs);
+}
+function studyWeakness(){
+  // miss rate per study from per-question history, falling back to session history
+  var qs=load("c14_qstats",{}), cum=load("c14_studyMiss",{}), out={};
+  Object.keys(STUDY).forEach(function(st){
+    var seen=0, wrong=0;
+    QUESTIONS.forEach(function(q){ if(String(q.study)===st && qs[q.id]){ seen+=qs[q.id].seen; wrong+=qs[q.id].wrong; } });
+    var c=cum[st]; if(c && c.seen>seen){ seen=c.seen; wrong=c.missed; }
+    out[st]={seen:seen, rate: seen>=3 ? wrong/seen : null};
+  });
+  return out;
+}
+function missedQuestions(){
+  var qs=load("c14_qstats",{});
+  return QUESTIONS.filter(function(q){ var s=qs[q.id]; return s && s.wrong>0 && s.streak<2; });
+}
+function weakStudies(){
+  var w=studyWeakness();
+  var ranked=Object.keys(w).filter(function(s){ return w[s].rate!==null && w[s].rate>0; })
+    .sort(function(a,b){ return w[b].rate*(STUDY[b].must?1.5:1) - w[a].rate*(STUDY[a].must?1.5:1); }).slice(0,3);
+  // not enough history yet: fill with the highest-mark studies he hasn't proven
+  ["2","3","5","9"].forEach(function(s){ if(ranked.length<3 && ranked.indexOf(s)<0 && !(w[s].rate===0 && w[s].seen>=5)) ranked.push(s); });
+  return ranked;
+}
+function weakDeck(){
+  var qs=load("c14_qstats",{});
+  var missed=shuffle(missedQuestions());
+  var weak=weakStudies();
+  var rank=function(q){ var s=qs[q.id]; return s ? s.streak : -1; }; // unseen first, then least mastered
+  var pool=shuffle(QUESTIONS.filter(function(q){ return weak.indexOf(String(q.study))>=0 && missed.indexOf(q)<0; }))
+    .sort(function(a,b){ return rank(a)-rank(b); });
+  return missed.slice(0,25).concat(pool).slice(0,25);
+}
+
 var S = { screen:"home", mode:"study", filter:"all", shuffleOn:true,
           deck:[], idx:0, answers:{}, traps:{}, secsLeft:0, elapsed:0, tick:null };
 
 function deckBase(f){
+  if(f==="weak") return weakDeck();
   return QUESTIONS.filter(function(q){
     return f==="must"?STUDY[q.study].must : f==="scenario"?q.type==="scenario" : f==="current"?q.current===true : true;
   });
@@ -3944,6 +4014,7 @@ function buildDeck(){
 }
 
 function start(mode,filter){
+  sendPending();
   S.mode=mode; S.filter=filter; S.deck=buildDeck(); S.idx=0; S.answers={}; S.traps={};
   S.elapsed=0; S.secsLeft=S.deck.length*SEC_PER_Q; S.screen="quiz";
   clearInterval(S.tick);
@@ -3975,6 +4046,21 @@ function logAttempt(){
     var c=cum[s]||{seen:0,missed:0}; c.seen+=byStudy[s].seen; c.missed+=byStudy[s].missed; cum[s]=c;
   });
   save("c14_studyMiss",cum);
+  if(S.mode==="exam") S.deck.forEach(function(d){ var a=S.answers[d.id]; if(a!=null) recordAnswer(d.id, d.opts[a].correct); });
+  var bs={}, missedIds=[], missedQs=[];
+  S.deck.forEach(function(d){
+    var a=S.answers[d.id], ok=a!=null && d.opts[a].correct;
+    var m=bs[d.study]||{c:0,t:0}; m.t++; if(ok) m.c++; bs[d.study]=m;
+    if(a!=null && !ok){ missedIds.push(d.id); missedQs.push("Study "+d.study+": "+d.q.slice(0,140)); }
+  });
+  S.pending={userId:"joseph",source:"trainer",date:new Date().toISOString(),mode:S.mode,filter:S.filter,
+    score:correct,total:total,pct:pct,elapsedSec:S.elapsed,answered:Object.keys(S.answers).length,
+    byStudy:bs,missedIds:missedIds,missedQs:missedQs};
+}
+function sendPending(){
+  if(!S.pending) return;
+  var t={K:0,M:0,T:0,G:0}; Object.keys(S.traps).forEach(function(q){ t[S.traps[q]]++; });
+  S.pending.traps=t; queueResult(S.pending); S.pending=null;
 }
 function logTrap(qid,tag){
   S.traps[qid]=tag;
@@ -4004,7 +4090,7 @@ function renderHome(){
       var dt=new Date(h.date); var ds=(dt.getMonth()+1)+"/"+dt.getDate();
       return '<div class="between" style="padding:6px 0;border-top:1px solid var(--line)">'+
         '<span class="hint">'+ds+' · '+(h.mode==="exam"?"Exam":"Study")+' · '+
-        ({all:QUESTIONS.length+"",must:"Must-Know",current:"Current",scenario:"Scenarios"}[h.filter])+'</span>'+
+        ({weak:"Weak Spots",all:QUESTIONS.length+"",must:"Must-Know",current:"Current",scenario:"Scenarios"}[h.filter]||h.filter)+'</span>'+
         '<b style="color:'+(h.pct>=80?"var(--emerald)":"var(--amber)")+'">'+h.pct+'%</b></div>';
     }).join("") : '<div class="hint">No attempts yet — your scores will show here.</div>';
   var weakHtml = weak.length? '<div class="hint" style="margin-top:10px">Focus next: '+
@@ -4015,7 +4101,7 @@ function renderHome(){
     '<div><h1>C14 Ontario Auto — Exam Trainer</h1>'+
     '<div class="sub">Built for Joseph · '+QUESTIONS.length+' verified questions</div></div>'+
     '<div style="text-align:right"><div class="countbig" style="color:var(--indigo)">'+d+'</div>'+
-    '<div class="tiny">days to Jul 11</div></div>'+
+    '<div class="tiny">days to Dec 11</div></div>'+
   '</div>'+
 
   '<div class="card" style="background:#0f172a;color:#e2e8f0;border-color:#0f172a">'+
@@ -4026,15 +4112,16 @@ function renderHome(){
     '<b style="color:#fff">Exam mode</b> — timed at real pace (50 Q in 60 min), no feedback till you submit. Use this for full dress rehearsals.</p>'+
   '</div>'+
 
-  '<div class="card">'+
-    '<p class="label">16-day plan</p>'+
-    '<div class="plan">'+
-    '<b>Now–Jun 29:</b> Must-Know filter (Studies 2·3·5·9 = 43% of marks), Study mode.<br>'+
-    '<b>Jun 30–Jul 4:</b> the full bank, Study mode — sweep every study + the Sept 2024 addendum.<br>'+
-    '<b>Jul 5–8:</b> One full <b>timed Exam</b> per day; review only the misses.<br>'+
-    '<b>Jul 9–10:</b> Re-run your weak studies + the trap list. Confirm proctoring tech.<br>'+
-    '<b>Target: ~80%</b> — a real buffer, not the bare pass.</div>'+
-  '</div>'+
+  (function(){
+    var mq=missedQuestions().length, ws=weakStudies();
+    return '<div class="card" style="border-color:#c7d2fe;background:#eef2ff">'+
+    '<p class="label" style="color:#4338ca">🎯 Your weak spots</p>'+
+    '<div class="plan">'+(mq?('<b>'+mq+'</b> question'+(mq>1?'s':'')+' to fix (a question clears after 2 correct answers in a row).<br>'):'No missed questions logged yet.<br>')+
+    'Weakest studies: '+ws.map(function(x){ return '<b>Study '+x+'</b> '+STUDY[x].name; }).join(' · ')+'</div>'+
+    '<button class="btn btn-indigo block" style="margin-top:12px" onclick="start(\'study\',\'weak\')">Drill my weak spots (25 Q) →</button>'+
+    '<div class="hint" style="margin-top:8px">Each run rebuilds from your latest answers. Final days: Weak Spots in Study mode, then one timed run on <b>All</b>. Target ~80%.</div>'+
+    '</div>';
+  })()+
 
   '<div class="card">'+
     '<p class="label">Choose a session</p>'+
@@ -4043,8 +4130,8 @@ function renderHome(){
       '<button class="seg '+(S.mode==="exam"?"on-slate":"")+'" onclick="setMode(\'exam\')">⏱ Exam · timed</button>'+
     '</div>'+
     '<div class="wrap" style="margin-bottom:14px">'+
-      ['all','must','current','scenario'].map(function(f){
-        var lbl={all:"All "+QUESTIONS.length,must:"Must-Know",current:"Current (Sept 2024)",scenario:"Scenarios"}[f];
+      ['weak','all','must','current','scenario'].map(function(f){
+        var lbl={weak:"🎯 Weak Spots",all:"All "+QUESTIONS.length,must:"Must-Know",current:"Current (Jan 2025)",scenario:"Scenarios"}[f];
         return '<button class="chip '+(S.filter===f?"on":"")+'" onclick="setFilter(\''+f+'\')">'+lbl+'</button>';
       }).join("")+
     '</div>'+
@@ -4061,7 +4148,7 @@ function renderHome(){
     '<div style="margin-top:8px">'+histHtml+'</div>'+ weakHtml +
   '</div>'+
 
-  '<p class="tiny" style="text-align:center;margin-top:18px">Saves locally on this device. Source: IIC C14 ON (2023 ed.) + Sept 2024 addendum.</p>';
+  '<p class="tiny" style="text-align:center;margin-top:18px">Progress saves on this device and uploads to your coach. Source: IIC C14 ON (2023 ed.) + Jan 2025 addendum.</p>';
 }
 
 function setMode(m){ S.mode=m; renderHome(); }
@@ -4127,11 +4214,11 @@ function renderQuiz(){
   '</div>';
 }
 
-function pick(i){ if(S.answers[S.deck[S.idx].id]!=null && S.mode==="study") return; S.answers[S.deck[S.idx].id]=i; render(); }
+function pick(i){ var d=S.deck[S.idx]; if(S.answers[d.id]!=null && S.mode==="study") return; S.answers[d.id]=i; if(S.mode==="study") recordAnswer(d.id, d.opts[i].correct); render(); }
 function next(){ if(S.idx<S.deck.length-1){S.idx++;render();} }
 function prev(){ if(S.idx>0){S.idx--;render();} }
 function goto(i){ S.idx=i; render(); }
-function home(){ clearInterval(S.tick); S.screen="home"; render(); }
+function home(){ clearInterval(S.tick); sendPending(); S.screen="home"; render(); }
 
 function renderResults(){
   var total=S.deck.length, correct=0, byStudy={};
@@ -4189,6 +4276,8 @@ function renderResults(){
 }
 function tagResult(qid,tag){ S.traps[qid]=tag; renderResults(); }
 
+backfillOnce(); flushSync();
+document.addEventListener("visibilitychange",function(){ if(document.visibilityState==="hidden"){ sendPending(); } else { flushSync(); } });
 render();
 </script>
 </body>

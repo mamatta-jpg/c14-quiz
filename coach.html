@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Joseph — C14 Progress</title>
+<style>
+  :root{--bg:#f1f5f9;--card:#fff;--ink:#1e293b;--muted:#64748b;--line:#e2e8f0;--green:#059669;--amber:#d97706;--rose:#e11d48;--indigo:#4f46e5}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+  main{max-width:760px;margin:0 auto;padding:20px 16px 60px}
+  h1{font-size:20px;margin:0}
+  .sub{font-size:12px;color:var(--muted);margin-top:3px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:14px}
+  .label{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:0 0 10px}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+  .kpi .v{font-size:22px;font-weight:800} .kpi .n{font-size:11px;color:var(--muted)}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  td,th{padding:7px 6px;border-top:1px solid var(--line);text-align:left}
+  th{font-size:11px;color:var(--muted);font-weight:700;border-top:none}
+  .bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;min-width:80px}
+  .bar i{display:block;height:100%}
+  .hint{font-size:12.5px;color:var(--muted);line-height:1.55}
+  .warn{background:#fffbeb;border-color:#fde68a}
+  code{background:#f1f5f9;padding:1px 5px;border-radius:5px;font-size:12px}
+  pre{background:#0f172a;color:#e2e8f0;padding:12px;border-radius:10px;font-size:12px;overflow:auto}
+  @media(max-width:560px){.kpis{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Joseph — C14 progress</h1>
+  <div class="sub" id="sub">Loading results…</div>
+  <div id="out"></div>
+</main>
+<script>
+var URL_LIST="https://firestore.googleapis.com/v1/projects/plasma-yeti-466509-q6/databases/(default)/documents/examResults?pageSize=300&key=AIzaSyBIlryMuD1oKvwMtUK9WKnpRcrg14c-Tyw";
+var STUDY={1:["Introduction",5],2:["TPL & DCPD",11],3:["Accident Benefits",11],4:["Uninsured Auto",7],5:["Loss or Damage",11],6:["Applications & Underwriting",8],7:["Ratemaking",6],8:["Statutory Conditions",9],9:["General Provisions",10],10:["Endorsements",9],11:["Consumer Protection",7],12:["Across Canada",6]};
+var TRAP={K:"Didn't know it",M:"Misread",T:"Ran out of time",G:"Guessed"};
+function un(v){ if(!v) return null; var k=Object.keys(v)[0], x=v[k];
+  if(k==="integerValue") return +x; if(k==="doubleValue") return x; if(k==="nullValue") return null;
+  if(k==="arrayValue") return (x.values||[]).map(un);
+  if(k==="mapValue"){ var o={}; Object.keys(x.fields||{}).forEach(function(f){o[f]=un(x.fields[f]);}); return o; }
+  return x; }
+function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
+function el(id){ return document.getElementById(id); }
+function color(p){ return p>=80?"var(--green)":p>=65?"var(--amber)":"var(--rose)"; }
+
+function fetchAll(token, acc){
+  return fetch(URL_LIST+(token?"&pageToken="+encodeURIComponent(token):"")).then(function(r){
+    if(!r.ok) throw new Error("HTTP "+r.status); return r.json();
+  }).then(function(j){
+    acc=acc.concat((j.documents||[]).map(function(d){ var o={}; Object.keys(d.fields||{}).forEach(function(f){o[f]=un(d.fields[f]);}); return o; }));
+    return j.nextPageToken ? fetchAll(j.nextPageToken, acc) : acc;
+  });
+}
+
+fetchAll(null,[]).then(render).catch(function(e){
+  el("sub").textContent="Could not load results ("+e.message+").";
+});
+
+function render(all){
+  var rows=all.filter(function(r){ return r.userId==="joseph"; })
+              .sort(function(a,b){ return new Date(a.date)-new Date(b.date); });
+  el("sub").textContent=rows.length+" session"+(rows.length===1?"":"s")+" on record · updated "+new Date().toLocaleString();
+  if(!rows.length){
+    el("out").innerHTML='<div class="card warn"><p class="label">No results yet</p><p class="hint">Nothing has arrived from Joseph\'s trainer. '+
+      'If you haven\'t yet allowed the trainer to save results, update the database rules (see the note at the bottom). '+
+      'Results finished before that are kept on his device and upload automatically the next time he opens the trainer.</p></div>'+rulesNote();
+    return;
+  }
+  var scored=rows.filter(function(r){ return r.total>0; });
+  var last=scored[scored.length-1], best=Math.max.apply(null,scored.map(function(r){return r.pct||0;}));
+  var last3=scored.slice(-3), avg3=Math.round(last3.reduce(function(s,r){return s+(r.pct||0);},0)/last3.length);
+  var answered=scored.reduce(function(s,r){return s+(r.answered||r.total||0);},0);
+
+  // study weakness: aggregate byStudy (supports {c,t})
+  var st={}; rows.forEach(function(r){ var b=r.byStudy||{}; Object.keys(b).forEach(function(k){ var x=b[k]||{}; var a=st[k]||{c:0,t:0}; a.c+=x.c||0; a.t+=x.t||0; st[k]=a; }); });
+  var studyRows=Object.keys(STUDY).map(function(k){ var a=st[k]||{c:0,t:0}; return {k:k,c:a.c,t:a.t,p:a.t?Math.round(a.c/a.t*100):null}; })
+    .sort(function(x,y){ if(x.p===null) return 1; if(y.p===null) return -1; return (x.p-STUDY[x.k][1]/2)-(y.p-STUDY[y.k][1]/2); });
+
+  // most-missed questions
+  var mm={}; rows.forEach(function(r){ (r.missedQs||[]).forEach(function(q){ mm[q]=(mm[q]||0)+1; }); });
+  var top=Object.keys(mm).sort(function(a,b){return mm[b]-mm[a];}).slice(0,10);
+
+  // miss reasons
+  var tr={K:0,M:0,T:0,G:0}; rows.forEach(function(r){ var t=r.traps||{}; Object.keys(tr).forEach(function(k){ tr[k]+=t[k]||0; }); });
+  var trTotal=tr.K+tr.M+tr.T+tr.G;
+
+  el("out").innerHTML=
+  '<div class="kpis" style="margin-top:14px">'+
+    kpi(last.pct+"%","Last session",color(last.pct))+kpi(avg3+"%","Average, last 3",color(avg3))+
+    kpi(best+"%","Best",color(best))+kpi(answered,"Questions answered","var(--ink)")+
+  '</div>'+
+  '<div class="card"><p class="label">Score trend (target 80%)</p>'+trend(scored)+'</div>'+
+  '<div class="card"><p class="label">Studies, weakest first (★ = high-mark study)</p><table><tr><th>Study</th><th>Right</th><th></th><th>Exam weight</th></tr>'+
+    studyRows.map(function(s){ var must=["2","3","5","9"].indexOf(s.k)>=0;
+      return '<tr><td>'+s.k+' · '+STUDY[s.k][0]+(must?' ★':'')+'</td><td>'+(s.p===null?'<span class="hint">not tried</span>':s.c+'/'+s.t+' ('+s.p+'%)')+'</td>'+
+        '<td><div class="bar"><i style="width:'+(s.p||0)+'%;background:'+(s.p===null?'transparent':color(s.p))+'"></i></div></td><td>'+STUDY[s.k][1]+'%</td></tr>'; }).join("")+
+  '</table></div>'+
+  (top.length?'<div class="card"><p class="label">Most-missed questions</p><table>'+top.map(function(q){ return '<tr><td>'+esc(q)+'</td><td style="white-space:nowrap">×'+mm[q]+'</td></tr>'; }).join("")+'</table></div>':'')+
+  (trTotal?'<div class="card"><p class="label">Why he misses (his own tags)</p><p class="hint">'+
+     Object.keys(tr).filter(function(k){return tr[k];}).map(function(k){ return '<b>'+tr[k]+'</b> '+TRAP[k]; }).join(' · ')+
+     '<br>'+((tr.M+tr.G)>tr.K?'Mostly slips and guesses: coach pacing and careful reading, not more content.':'Mostly knowledge gaps: send him back to the weakest studies above.')+'</p></div>':'')+
+  '<div class="card"><p class="label">Sessions</p><table><tr><th>When</th><th>Mode</th><th>Set</th><th>Score</th></tr>'+
+    scored.slice().reverse().slice(0,20).map(function(r){ var d=new Date(r.date);
+      return '<tr><td>'+d.toLocaleDateString()+' '+d.toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"})+'</td><td>'+(r.mode==="exam"?"Timed":"Study")+'</td><td>'+esc(r.filter||"")+'</td>'+
+        '<td style="color:'+color(r.pct)+';font-weight:700">'+r.score+'/'+r.total+' · '+r.pct+'%</td></tr>'; }).join("")+
+  '</table></div>'+rulesNote();
+}
+function kpi(v,n,c){ return '<div class="kpi"><div class="v" style="color:'+c+'">'+v+'</div><div class="n">'+n+'</div></div>'; }
+function trend(rows){
+  var W=700,H=160,P=24, n=rows.length;
+  if(n<2) return '<p class="hint">The trend appears after two sessions.</p>';
+  var x=function(i){ return P+i*(W-2*P)/(n-1); }, y=function(p){ return H-P-(p/100)*(H-2*P); };
+  var pts=rows.map(function(r,i){ return x(i).toFixed(1)+","+y(r.pct).toFixed(1); }).join(" ");
+  return '<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Score trend">'+
+    '<line x1="'+P+'" x2="'+(W-P)+'" y1="'+y(80)+'" y2="'+y(80)+'" stroke="#059669" stroke-dasharray="4 4"/>'+
+    '<text x="'+(W-P)+'" y="'+(y(80)-4)+'" font-size="11" text-anchor="end" fill="#059669">80%</text>'+
+    '<polyline points="'+pts+'" fill="none" stroke="#4f46e5" stroke-width="2.5"/>'+
+    rows.map(function(r,i){ return '<circle cx="'+x(i)+'" cy="'+y(r.pct)+'" r="3.5" fill="'+(r.pct>=80?"#059669":"#4f46e5")+'"><title>'+r.pct+'%</title></circle>'; }).join("")+
+  '</svg>';
+}
+function rulesNote(){
+  return '<div class="card"><p class="label">Setup note</p><p class="hint">The trainer saves results to the <code>examResults</code> collection of Firebase project <code>plasma-yeti-466509-q6</code>. '+
+  'The database must allow new results to be added (Firebase console → Firestore Database → Rules). This page is public like the quiz site, so anyone with its address can see these scores.</p></div>';
+}
+</script>
+</body>
+</html>
