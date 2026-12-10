@@ -165,32 +165,6 @@ const STUDY = {
 
 const QUESTIONS = [
  {
-  "id": 1,
-  "study": 1,
-  "type": "mcq",
-  "q": "When are motor vehicle liability cards required?",
-  "options": [
-   [
-    "a",
-    "Only when driving rental cars"
-   ],
-   [
-    "b",
-    "Only when driving commercial-use vehicles"
-   ],
-   [
-    "c",
-    "When driving all cars"
-   ],
-   [
-    "d",
-    "When driving all trucks, but not cars"
-   ]
-  ],
-  "answer": "c",
-  "why": "Liability cards are required when driving all cars."
- },
- {
   "id": 2,
   "study": 1,
   "type": "mcq",
@@ -526,7 +500,7 @@ const QUESTIONS = [
    ]
   ],
   "answer": "c",
-  "why": "'50% not at fault' means 50% at fault; the deductible applies proportionally, so $500 x 50% = $250."
+  "why": "The DCPD deductible applies to the not-at-fault share paid under DCPD: 50% not at fault × $500 = $250. If she were 100% not at fault she would pay the full $500, not $0."
  },
  {
   "id": 15,
@@ -548,11 +522,11 @@ const QUESTIONS = [
    ],
    [
     "d",
-    "Insurer will only provide up to $1 million for the settlement, plus defence and negotiation costs for that amount."
+    "Insurer will pay the settlement up to $1 million, and will also defend the insured and pay legal costs, which are paid in addition to the limit"
    ]
   ],
   "answer": "d",
-  "why": "The insurer indemnifies up to the $1M limit for settlement plus defence/negotiation costs; the insured is exposed above the limit."
+  "why": "Defence costs, costs taxed against the insured and post-judgment interest are paid in addition to the limit. The settlement itself is capped at the $1 million limit, so Jian is personally exposed for the other $1 million."
  },
  {
   "id": 16,
@@ -604,7 +578,7 @@ const QUESTIONS = [
    ]
   ],
   "answer": "a",
-  "why": "Absolute liability forces the TPL section to pay an innocent third party even when the insured was doing something prohibited (illegal street race); the insurer then subrogates."
+  "why": "Under absolute liability the insurer must pay the innocent third party, but only up to the minimum limit ($200,000 in Ontario), and it can then claim those amounts back from its own insured."
  },
  {
   "id": 18,
@@ -1123,8 +1097,8 @@ const QUESTIONS = [
     "May require the victim to complete a statement of loss and provide evidence to support it"
    ]
   ],
-  "answer": "a",
-  "why": "The MVACF may require the victim to submit a statutory declaration about the accident details."
+  "answer": "c",
+  "why": "If an uninsured owner or driver denies liability, the MVACF (Motor Vehicle Accident Claims Fund) may require the victim to sue and get a court judgment before it pays. A statutory declaration is a duty under the insured's own uninsured automobile coverage, not this fund rule."
  },
  {
   "id": 38,
@@ -1331,8 +1305,8 @@ const QUESTIONS = [
     "$1,800"
    ]
   ],
-  "answer": "c",
-  "why": "Lightning is a specified peril: $1,800 - $300 deductible = $1,500."
+  "answer": "d",
+  "why": "Lightning is a specified peril, and in Ontario no deductible applies to fire or lightning losses, so the insurer pays the full $1,800. Option c ($1,500) is the trap for applying the deductible."
  },
  {
   "id": 46,
@@ -1454,7 +1428,7 @@ const QUESTIONS = [
    ],
    [
     "c",
-    "Forgetting to disclose a ticket recently received"
+    "Misspelling the name of the applicant's employer"
    ],
    [
     "d",
@@ -1462,7 +1436,7 @@ const QUESTIONS = [
    ]
   ],
   "answer": "b",
-  "why": "Intentionally not reporting claim details is a misrepresentation; honest errors or guesses are not."
+  "why": "Misrepresentation is incorrect or missing information about a material fact, given with or without the intent to mislead. Intentionally leaving out claim details is the clearest example; a spelling slip about a non-material fact is not."
  },
  {
   "id": 51,
@@ -1524,7 +1498,7 @@ const QUESTIONS = [
   "options": [
    [
     "a",
-    "Establishing the terms of the application"
+    "Deciding whether a risk is eligible and on what terms (premium or coverage) it can be accepted"
    ],
    [
     "b",
@@ -1532,7 +1506,7 @@ const QUESTIONS = [
    ],
    [
     "c",
-    "Using actuarial methodology to determine rates for insuring an automobile"
+    "Investigating and settling claims"
    ],
    [
     "d",
@@ -1540,13 +1514,13 @@ const QUESTIONS = [
    ]
   ],
   "answer": "a",
-  "why": "A function of underwriting is establishing the terms on which a risk is accepted."
+  "why": "To underwrite a risk is to scrutinize it and decide whether it is eligible for insurance, and on what terms (premium or coverage)."
  },
  {
   "id": 54,
   "study": 6,
   "type": "mcq",
-  "q": "What coverage listed in Section 8 of the OAF 1 is not a mandatory coverage?",
+  "q": "Which coverage in the Insurance Coverages Applied For section of the OAF 1 is optional rather than mandatory?",
   "options": [
    [
     "a",
@@ -1670,7 +1644,7 @@ const QUESTIONS = [
    ]
   ],
   "answer": "d",
-  "why": "When another motorist is responsible: accident benefits (insured's injuries), direct compensation (auto damage), and liability all respond."
+  "why": "When another motorist is responsible: accident benefits (insured's injuries), direct compensation (auto damage), and liability all respond. (Exception: since January 1, 2024 an insured can opt out of DCPD with the OPCF 49 endorsement, which also removes collision or upset coverage.)"
  },
  {
   "id": 59,
@@ -1692,11 +1666,11 @@ const QUESTIONS = [
    ],
    [
     "d",
-    "Changing statutory conditions under the policy"
+    "Reducing the coverage required by the statutory conditions"
    ]
   ],
   "answer": "c",
-  "why": "An endorsement can limit the insurer's exposure for certain risks; it cannot change statutory conditions."
+  "why": "Endorsements can restrict coverage (for example excluding a named driver) or extend it. They cannot reduce coverage below what the statutory conditions require, though approved endorsements may expand on them."
  },
  {
   "id": 60,
@@ -1836,7 +1810,7 @@ const QUESTIONS = [
   "options": [
    [
     "a",
-    "Frequency of the events"
+    "Number of events"
    ],
    [
     "b",
@@ -1852,7 +1826,7 @@ const QUESTIONS = [
    ]
   ],
   "answer": "a",
-  "why": "The law of large numbers reduces uncertainty as the number (frequency) of events increases."
+  "why": "The law of large numbers: the degree of uncertainty is reduced as the number of events increases."
  },
  {
   "id": 66,
@@ -2104,7 +2078,7 @@ const QUESTIONS = [
    ],
    [
     "c",
-    "Insured pays off their car loan"
+    "Insured changes their mobile phone provider"
    ],
    [
     "d",
@@ -2242,7 +2216,7 @@ const QUESTIONS = [
    ]
   ],
   "answer": "b",
-  "why": "A ridesharing-endorsement driver must be contracted with a transportation network company."
+  "why": "Ridesharing coverage applies to drivers contracted with a transportation network company (TNC). Option a (permission to carry paying passengers, 6A) is the taxi-style route, which until 2016 was the only option."
  },
  {
   "id": 81,
@@ -2423,8 +2397,8 @@ const QUESTIONS = [
     "Non-owned automobile policy of the renter"
    ]
   ],
-  "answer": "c",
-  "why": "In a peer-to-peer carsharing accident, the owner's policy attached to the car responds."
+  "answer": "a",
+  "why": "While the car is rented or being delivered, the carsharing service's commercial policy responds. The standard owner's policy excludes a car rented or leased to another, though the owner should still notify their own insurer."
  },
  {
   "id": 88,
@@ -2482,11 +2456,11 @@ const QUESTIONS = [
   "id": 90,
   "study": 10,
   "type": "mcq",
-  "q": "When does an insurer consider using endorsement 13C, restricting glass?",
+  "q": "When might an underwriter insist on the restricting glass coverage endorsement (OPCF 13C)?",
   "options": [
    [
     "a",
-    "Insured drives frequently on gravel roads"
+    "Insured's vehicle has tinted windows"
    ],
    [
     "b",
@@ -2502,7 +2476,7 @@ const QUESTIONS = [
    ]
   ],
   "answer": "b",
-  "why": "Endorsement 13C (restricting glass) is used when the windshield has unrepaired damage."
+  "why": "Underwriters may insist on OPCF 13C when an insured makes frequent glass claims or has unrepaired windshield damage. Where gravel roads are common, insurers also offer it voluntarily for a lower premium."
  },
  {
   "id": 91,
@@ -2632,7 +2606,7 @@ const QUESTIONS = [
    ]
   ],
   "answer": "c",
-  "why": "A change of ownership cannot be made by the alteration endorsement (OPCF 25A) — it requires a new policy."
+  "why": "OPCF 25A handles: change of name or address, substitution, addition or deletion of an automobile, change in coverage or limits, addition or deletion of coverage, and change in rating classification. Change of ownership is not on the list."
  },
  {
   "id": 96,
@@ -2865,8 +2839,8 @@ const QUESTIONS = [
     "By brokers and agents"
    ]
   ],
-  "answer": "c",
-  "why": "Auto insurance is distributed by direct writers and by brokers/agents."
+  "answer": "b",
+  "why": "Auto insurance is distributed by private insurance companies (directly, or through brokers and agents) and by Crown corporations set up by provincial governments. Option c only lists sub-channels of private insurers."
  },
  {
   "id": 105,
@@ -2995,8 +2969,8 @@ const QUESTIONS = [
     "Nova Scotia"
    ]
   ],
-  "answer": "d",
-  "why": "Nova Scotia is a private system with tort coverage."
+  "answer": "a",
+  "why": "The Northwest Territories, Nunavut and Yukon have tort systems operated entirely by private insurers. Nova Scotia has direct compensation-property damage (DCPD)."
  },
  {
   "id": 110,
@@ -3100,15 +3074,15 @@ const QUESTIONS = [
     "$4,200 - DCPD does not cover this"
    ]
   ],
-  "answer": "c",
-  "why": "DCPD deductible applies only when the insured shares fault. 0% fault = $0; Carlos's insurer pays $4,200 and recovers from Sarah's insurer."
+  "answer": "a",
+  "why": "A DCPD deductible (if the insured chose one) applies to the share of the loss paid under DCPD, i.e. the not-at-fault share. At 100% not at fault the full $500 applies, so Carlos receives $3,700. His insurer cannot subrogate against Sarah's insurer for a DCPD payment."
  },
  {
   "id": 114,
   "study": 5,
   "type": "scenario",
-  "scenario": "Maya's 17-year-old son takes her car without permission while she sleeps, goes joyriding, and crashes into a fence. The car is totalled.",
-  "q": "Which coverage under Maya's OAP 1 covers this loss?",
+  "scenario": "Maya's adult roommate, who lives in the same home, takes Maya's car without permission and disappears with it. The car is never recovered.",
+  "q": "Which coverage under Maya's OAP 1 responds?",
   "options": [
    [
     "a",
@@ -3116,19 +3090,19 @@ const QUESTIONS = [
    ],
    [
     "b",
-    "Specified Perils - theft is a named peril"
+    "Specified perils - theft is a named peril"
    ],
    [
     "c",
-    "Collision - the car struck a fence"
+    "Collision or upset"
    ],
    [
     "d",
-    "All Perils - the only coverage including theft by a household member"
+    "All perils - the only one of these that covers theft by someone living in the same dwelling"
    ]
   ],
   "answer": "d",
-  "why": "Theft by a household member is excluded from Comprehensive and Specified Perils; only All Perils responds (and it also covers the fence collision)."
+  "why": "Theft by a person living in the same dwelling as the insured is excluded under comprehensive and specified perils only. All perils covers it."
  },
  {
   "id": 115,
@@ -3155,38 +3129,37 @@ const QUESTIONS = [
    ]
   ],
   "answer": "b",
-  "why": "Accident benefits are no-fault: the at-fault driver still receives AB, the named-insured wife does, and the co-workers qualify as occupants of the insured vehicle."
+  "why": "Accident benefits are no-fault, so everyone in the car is entitled, including Daniel. Under the priority rules each co-worker claims first from their own auto policy (or a spouse's); only if they have none does Daniel's policy pay them as occupants."
  },
  {
   "id": 116,
-  "study": 12,
-  "type": "scenario",
-  "scenario": "Rachel drives from Toronto to Montreal. In Quebec she is hit by an at-fault driver and her car is damaged. She carries collision, comprehensive, DCPD, and TPL on her Ontario OAP 1.",
-  "q": "How is Rachel's property damage claim handled?",
+  "study": 2,
+  "type": "mcq",
+  "q": "Which is NOT a condition for Ontario DCPD (direct compensation-property damage) to apply?",
   "options": [
    [
     "a",
-    "DCPD responds - her insurer pays directly"
+    "The damage occurs in Ontario"
    ],
    [
     "b",
-    "Her collision coverage responds; her insurer subrogates against the at-fault Quebec driver"
+    "At least one other insured vehicle is involved"
    ],
    [
     "c",
-    "Quebec's public system pays her property damage"
+    "The other vehicle's insurer is licensed in Ontario or has agreed to be bound by DCPD"
    ],
    [
     "d",
-    "Comprehensive covers it because DCPD does not apply"
+    "The insured is less than 50% at fault"
    ]
   ],
-  "answer": "b",
-  "why": "DCPD is Ontario-only. Outside Ontario, property damage from another's fault reverts to tort: Rachel claims under collision and her insurer subrogates. Quebec's public plan covers bodily injury, not property."
+  "answer": "d",
+  "why": "DCPD applies if the damage occurs in Ontario, at least one other insured vehicle is involved, and that vehicle's insurer is licensed in Ontario or has agreed to be bound. Fault only decides how much DCPD pays, not whether it applies. So an Ontario driver hit in Quebec does not use Ontario DCPD."
  },
  {
   "id": 117,
-  "study": 10,
+  "study": 4,
   "type": "scenario",
   "scenario": "Jennifer has $2,000,000 TPL and adds OPCF 44R. She is struck by a negligent driver carrying only Ontario's mandatory minimum TPL. Her injuries total $1,500,000 in damages.",
   "q": "How much does OPCF 44R pay Jennifer?",
@@ -3209,7 +3182,7 @@ const QUESTIONS = [
    ]
   ],
   "answer": "b",
-  "why": "The at-fault driver has $200,000. OPCF 44R tops up to Jennifer's own limit: $1,500,000 - $200,000 = $1,300,000. Her insurer subrogates the $200,000."
+  "why": "OPCF 44R (family protection) covers the difference between the insured's bodily injury claims and the at-fault party's liability limit, up to the insured's own limit: $1,500,000 - $200,000 (Ontario minimum) = $1,300,000, paid by Jennifer's own insurer. The at-fault driver's insurer pays its $200,000."
  },
  {
   "id": 118,
@@ -3316,7 +3289,7 @@ const QUESTIONS = [
    ]
   ],
   "answer": "b",
-  "why": "DCPD can be reinstated at any time during the policy period by contacting the insurer (or agent/broker) and paying the adjusted premium for the remainder of the term.",
+  "why": "An Ontario insured can ask, midterm, to remove the OPCF 49 (DCPD opt-out) endorsement and reinstate DCPD. The insured must agree to the adjusted premium, and the insurer may require proof (photos, an inspection or a declaration) that earlier damage was repaired.",
   "current": true
  },
  {
@@ -3566,7 +3539,7 @@ const QUESTIONS = [
   "id": 131,
   "study": 9,
   "type": "mcq",
-  "q": "In Ontario, a ridesharing endorsement for personal vehicles used with a TNC was first launched by a major insurer in what year?",
+  "q": "Until what year was adding a permission to carry paying passengers endorsement (6A) to a standard owner's policy the only way to insure a vehicle used for ridesharing?",
   "options": [
    [
     "a",
@@ -3586,7 +3559,7 @@ const QUESTIONS = [
    ]
   ],
   "answer": "c",
-  "why": "In 2016 a major Canadian insurer launched a ridesharing endorsement in Ontario; others followed.",
+  "why": "Until 2016, endorsement 6A was the only way to insure a vehicle used for ridesharing. Since then, ridesharing endorsements and TNC fleet policies have been introduced.",
   "current": true
  },
  {
@@ -3613,33 +3586,33 @@ const QUESTIONS = [
    ]
   ],
   "answer": "c",
-  "why": "Standard IRB is 70% of gross pre-accident weekly income to a maximum of $400/week (first 104 weeks). $185 is the non-earner benefit."
+  "why": "IRB (income replacement benefit) is 70% of gross weekly income to a standard maximum of $400/week for the first 104 weeks. Optional coverage can raise the maximum to $600, $800 or $1,000. After 104 weeks, a person still eligible gets the same benefit or $185/week, whichever is greater."
  },
  {
   "id": 133,
   "study": 3,
   "type": "mcq",
-  "q": "What is the standard weekly non-earner benefit (payable after the four-week waiting period)?",
+  "q": "How long must an insured wait before the non-earner benefit is payable, and for how long can it be paid?",
   "options": [
    [
     "a",
-    "$185"
+    "No waiting period; up to 1 year"
    ],
    [
     "b",
-    "$250"
+    "Four weeks; up to two years after the accident"
    ],
    [
     "c",
-    "$400"
+    "104 weeks; for life"
    ],
    [
     "d",
-    "$500"
+    "Seven days; up to five years"
    ]
   ],
-  "answer": "a",
-  "why": "The non-earner benefit is $185/week after a four-week waiting period. $400 is the IRB maximum — a common swap trap."
+  "answer": "b",
+  "why": "There is a four-week waiting period, then the non-earner benefit can be paid for up to two years after the accident. It is not payable to someone receiving the income replacement or caregiver benefit."
  },
  {
   "id": 134,
@@ -3775,27 +3748,27 @@ const QUESTIONS = [
   "id": 139,
   "study": 3,
   "type": "mcq",
-  "q": "Insurer assessment costs under the medical/rehabilitation/attendant care benefit are limited to what amount per assessment?",
+  "q": "Insurer assessment costs (capped at $2,000 per assessment) are paid how?",
   "options": [
    [
     "a",
-    "$1,000"
+    "On top of the medical, rehabilitation and attendant care limit"
    ],
    [
     "b",
-    "$2,000"
+    "Within the medical, rehabilitation and attendant care limit"
    ],
    [
     "c",
-    "$3,500"
+    "By the at-fault driver's insurer"
    ],
    [
     "d",
-    "$5,000"
+    "By OHIP"
    ]
   ],
   "answer": "b",
-  "why": "Insurer assessment costs are limited to $2,000 per assessment, and are included within the medical/rehab/attendant care limit."
+  "why": "Assessment costs are included within the medical, rehabilitation and attendant care benefit limit, so they use up part of the $65,000 (or $1,000,000 catastrophic) limit."
  },
  {
   "id": 140,
@@ -3853,7 +3826,7 @@ const QUESTIONS = [
   "id": 142,
   "study": 10,
   "type": "mcq",
-  "q": "Which OPCF endorsement removes the depreciation deduction on a new-vehicle total loss, paying replacement cost?",
+  "q": "Which OPCF endorsement waives depreciation on the repair or total loss of a vehicle bought new, for its original owner, for a specified time?",
   "options": [
    [
     "a",
@@ -3873,7 +3846,7 @@ const QUESTIONS = [
    ]
   ],
   "answer": "d",
-  "why": "OPCF 43 ('Removing the Depreciation Deduction') pays replacement value rather than depreciated actual cash value on an eligible new-vehicle total loss."
+  "why": "OPCF 43 (removing depreciation deduction): no depreciation on parts for partial losses, and on a total loss the insurer pays the value or price defined in the endorsement without depreciation. It does not apply to tires and batteries."
  },
  {
   "id": 143,
@@ -3891,7 +3864,7 @@ const QUESTIONS = [
    ],
    [
     "c",
-    "It applies in proportion to the insured's degree of fault"
+    "It applies in proportion to the share of the loss the insured is NOT at fault for (the share paid under DCPD)"
    ],
    [
     "d",
@@ -3899,7 +3872,7 @@ const QUESTIONS = [
    ]
   ],
   "answer": "c",
-  "why": "The DCPD deductible applies in proportion to the insured's degree of fault — e.g., 50% at fault on a $500 deductible = $250; 0% at fault = $0."
+  "why": "Textbook example: 100% not at fault with a $500 DCPD deductible, the insured pays the full $500; 50% not at fault, $250. If the insured is 100% at fault there is no DCPD claim at all. The DCPD deductible is typically $0 unless the insured chose one to lower the premium."
  }
 ];
 
